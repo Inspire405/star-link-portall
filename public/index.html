@@ -1,332 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STAR LINK DATA SOLUT</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 25px 15px;
-      background: #f2f4f8;
-      font-family: Arial, sans-serif;
-    }
-
-    .container {
-      max-width: 420px;
-      margin: 35px auto;
-      padding: 25px;
-      background: white;
-      border-radius: 12px;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
-    }
-
-    h2 {
-      text-align: center;
-      color: #17365d;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #666;
-      margin-bottom: 25px;
-    }
-
-    label {
-      display: block;
-      margin: 15px 0 7px;
-      font-weight: bold;
-    }
-
-    input {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #ccc;
-      border-radius: 7px;
-      font-size: 16px;
-    }
-
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 22px;
-      border: none;
-      border-radius: 7px;
-      background: #17365d;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: 0.6;
-    }
-
-    #message {
-      margin-top: 18px;
-      text-align: center;
-      line-height: 1.6;
-    }
-
-    .success {
-      color: #16743b;
-    }
-
-    .error {
-      color: #c62828;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    .code-input {
-      text-align: center;
-      letter-spacing: 8px;
-      font-size: 22px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STAR LINK DATA SOLUT — Data Packages</title>
+<style>
+:root{--navy:#071b52;--blue:#075bd8;--yellow:#ffdf00;--ink:#17233d;--muted:#64748b;--line:#dbe3ef}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6fc;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:18px}
+.brand{background:var(--navy);color:white;text-align:center;padding:18px;border-radius:16px 16px 0 0;font-weight:800;letter-spacing:2px}
+.brand small{display:block;font-weight:500;letter-spacing:1px;margin-top:5px}
+.panel{background:white;padding:20px;border-radius:0 0 16px 16px;box-shadow:0 8px 28px #12264a12}
+.poster{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+h1{font-size:24px;text-align:center;margin:20px 0 8px;color:var(--navy)}
+.intro{text-align:center;color:var(--muted);margin:0 0 18px}
+.packages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pkg{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.pkg h2{font-size:17px;margin:0 0 7px;color:var(--navy)}
+.price{font-size:22px;font-weight:800;color:#c92828}
+.duration{font-size:13px;color:var(--muted);margin:4px 0 12px}
+.btn{border:0;border-radius:9px;padding:13px 16px;background:var(--blue);color:#fff;font-size:15px;font-weight:700;cursor:pointer;width:100%}
+.btn.yellow{background:#f0c900;color:#17233d}
+.btn:disabled{opacity:.55}
+.hidden{display:none!important}
+.card{max-width:520px;margin:18px auto 0;border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}
+input:focus{outline:2px solid #8db8ff;border-color:var(--blue)}
+.selected{background:#eff6ff;border-radius:10px;padding:12px;margin:12px 0;color:var(--navy)}
+.msg{margin-top:12px;padding:12px;border-radius:9px;background:#eff6ff;color:#173c76;line-height:1.5}
+.error{background:#fff1f2;color:#a5162a}
+.success{background:#ecfdf3;color:#146c3b}
+.back{background:transparent;color:var(--blue);border:0;padding:10px 0;cursor:pointer;font-weight:700}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin:18px 0 4px}
+@media(min-width:700px){.packages{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:28px}}
+</style>
 </head>
-
 <body>
-  <div class="container">
+<main class="wrap">
+<div class="brand">STAR LINK DATA SOLUT<small>FAST • RELIABLE • AFFORDABLE</small></div>
+<div class="panel">
 
-    <section id="applicationPage">
-      <h2>STAR LINK DATA SOLUT</h2>
-      <p class="subtitle">Customer Application Portal</p>
+<section id="packagesPage">
+<img class="poster" src="/package-poster.webp" alt="Starlink data packages poster">
+<h1>Choose Your Data Package</h1>
+<p class="intro">Select a package below and tap VIEW DETAILS to continue.</p>
+<div class="packages" id="packageList">
+<div class="pkg"><h2>5GB Free Trial</h2><div class="price">FREE</div><div class="duration">2 days • New users only</div><button class="btn" data-package="5GB Free Trial">VIEW DETAILS</button></div>
+<div class="pkg"><h2>15GB</h2><div class="price">$1</div><div class="duration">7 days</div><button class="btn" data-package="15GB">VIEW DETAILS</button></div>
+<div class="pkg"><h2>35GB</h2><div class="price">$2</div><div class="duration">14 days</div><button class="btn" data-package="35GB">VIEW DETAILS</button></div>
+<div class="pkg"><h2>50GB</h2><div class="price">$3</div><div class="duration">21 days</div><button class="btn" data-package="50GB">VIEW DETAILS</button></div>
+<div class="pkg"><h2>Monthly Unlimited</h2><div class="price">$4</div><div class="duration">30 days</div><button class="btn" data-package="Monthly Unlimited">VIEW DETAILS</button></div>
+<div class="pkg"><h2>5G Monthly Unlimited</h2><div class="price">$5.50</div><div class="duration">30 days</div><button class="btn" data-package="5G Monthly Unlimited">VIEW DETAILS</button></div>
+</div>
+</section>
 
-      <form id="applicationForm">
-        <label for="name">Full Name</label>
-        <input
-          id="name"
-          type="text"
-          required
-          placeholder="Enter your full name"
-        >
+<section id="detailsPage" class="card hidden">
+<button class="back" id="backPackages">← Back to packages</button>
+<h1>Package Details</h1>
+<div class="selected" id="packageDetails"></div>
+<p>Continue to enter your application details.</p>
+<button class="btn yellow" id="continueButton">CONTINUE</button>
+</section>
 
-        <label for="phone">Phone Number</label>
-        <input
-          id="phone"
-          type="tel"
-          required
-          placeholder="+263XXXXXXXXX"
-        >
+<section id="applicationPage" class="card hidden">
+<button class="back" id="backDetails">← Back to package details</button>
+<h1>Customer Application</h1>
+<div class="selected" id="chosenPackage"></div>
+<form id="applicationForm">
+<label for="name">Full Name</label>
+<input id="name" name="name" autocomplete="name" required maxlength="100">
+<label for="phone">Phone Number (+263)</label>
+<input id="phone" name="phone" placeholder="+263771234567" inputmode="tel" required pattern="\+263[0-9]{9}">
+<label for="pin">PIN</label>
+<input id="pin" name="pin" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Enter 4-digit PIN" required>
+<button class="btn" type="submit" id="submitApplication">SUBMIT APPLICATION</button>
+</form>
+<div id="applicationMessage" class="msg hidden" role="status"></div>
+</section>
 
-        <label for="pin">PIN</label>
-        <input
-          id="pin"
-          type="password"
-          inputmode="numeric"
-          maxlength="4"
-          pattern="[0-9]{4}"
-          required
-          placeholder="Enter 4-digit PIN"
-        >
+<section id="verificationPage" class="card hidden">
+<h1>Verification Code</h1>
+<p>Enter the 6-digit reference code provided to you.</p>
+<form id="verificationForm">
+<label for="verificationCode">Verification Code</label>
+<input id="verificationCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6-digit code" required>
+<button class="btn" type="submit" id="submitVerification">SUBMIT CODE</button>
+</form>
+<div id="verificationMessage" class="msg hidden" role="status"></div>
+</section>
 
-        <button id="applicationButton" type="submit">
-          SUBMIT APPLICATION
-        </button>
-      </form>
-    </section>
+<section id="resultPage" class="card hidden">
+<h1>Application Status</h1>
+<div id="resultMessage" class="msg" role="status"></div>
+</section>
 
-    <section id="verificationPage" class="hidden">
-      <h2>Verification</h2>
-      <p class="subtitle">
-        Your application has been accepted for the next stage.
-      </p>
+</div>
+<div class="foot">STAR LINK DATA SOLUT</div>
+</main>
 
-      <form id="verificationForm">
-        <label for="verificationCode">Verification Code</label>
-        <input
-          id="verificationCode"
-          class="code-input"
-          type="text"
-          inputmode="numeric"
-          maxlength="6"
-          pattern="[0-9]{6}"
-          required
-          placeholder="000000"
-        >
+<script>
+const packageInfo={
+ '5GB Free Trial':{price:'Free',duration:'2 days',note:'New users only'},
+ '15GB':{price:'$1',duration:'7 days',note:''},
+ '35GB':{price:'$2',duration:'14 days',note:''},
+ '50GB':{price:'$3',duration:'21 days',note:''},
+ 'Monthly Unlimited':{price:'$4',duration:'30 days',note:''},
+ '5G Monthly Unlimited':{price:'$5.50',duration:'30 days',note:''}
+};
 
-        <button id="verificationButton" type="submit">
-          SUBMIT VERIFICATION
-        </button>
-      </form>
-    </section>
+let selectedPackage='',applicationId='',pollTimer=null;
+const sections=['packagesPage','detailsPage','applicationPage','verificationPage','resultPage'];
 
-    <div id="message"></div>
+function show(id){
+ sections.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
 
-  </div>
+function packageText(name){
+ const p=packageInfo[name];
+ return `<strong>${name}</strong><br>Price: ${p.price}<br>Validity: ${p.duration}${p.note?'<br>'+p.note:''}`;
+}
 
-  <script>
-    const applicationPage =
-      document.getElementById("applicationPage");
+document.querySelectorAll('[data-package]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  selectedPackage=button.dataset.package;
+  document.getElementById('packageDetails').innerHTML=packageText(selectedPackage);
+  show('detailsPage');
+ });
+});
 
-    const verificationPage =
-      document.getElementById("verificationPage");
+document.getElementById('backPackages').addEventListener('click',()=>show('packagesPage'));
 
-    const message = document.getElementById("message");
+document.getElementById('continueButton').addEventListener('click',()=>{
+ document.getElementById('chosenPackage').innerHTML='Selected package: '+packageText(selectedPackage);
+ show('applicationPage');
+});
 
-    const applicationForm =
-      document.getElementById("applicationForm");
+document.getElementById('backDetails').addEventListener('click',()=>show('detailsPage'));
 
-    const verificationForm =
-      document.getElementById("verificationForm");
+function showMessage(id,text,kind=''){
+ const el=document.getElementById(id);
+ el.textContent=text;
+ el.className='msg '+kind;
+ el.classList.remove('hidden');
+}
 
-    const applicationButton =
-      document.getElementById("applicationButton");
+async function postJSON(url,data){
+ const response=await fetch(url,{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify(data)
+ });
+ const result=await response.json();
+ if(!response.ok)throw new Error(result.error||'Something went wrong.');
+ return result;
+}
 
-    const verificationButton =
-      document.getElementById("verificationButton");
+document.getElementById('applicationForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const button=document.getElementById('submitApplication');
+ button.disabled=true;
+ button.textContent='PLEASE WAIT...';
+ try{
+  const data=await postJSON('/api/applications',{
+   name:document.getElementById('name').value.trim(),
+   phone:document.getElementById('phone').value.trim(),
+   pin:document.getElementById('pin').value,
+   packageName:selectedPackage
+  });
+  applicationId=data.id;
+  show('applicationPage');
+  showMessage('applicationMessage','Application submitted. Waiting for the first review. Please keep this page open.');
+  startPolling();
+ }catch(err){
+  showMessage('applicationMessage',err.message,'error');
+ }finally{
+  button.disabled=false;
+  button.textContent='SUBMIT APPLICATION';
+ }
+});
 
-    let applicationId = null;
-    let pollingTimer = null;
+document.getElementById('verificationForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const button=document.getElementById('submitVerification');
+ button.disabled=true;
+ button.textContent='PLEASE WAIT...';
+ try{
+  await postJSON('/api/verification',{
+   id:applicationId,
+   verificationCode:document.getElementById('verificationCode').value
+  });
+  showMessage('verificationMessage','Verification Code submitted. Waiting for final review. Please keep this page open.');
+  startPolling();
+ }catch(err){
+  showMessage('verificationMessage',err.message,'error');
+ }finally{
+  button.disabled=false;
+  button.textContent='SUBMIT CODE';
+ }
+});
 
-    function showMessage(text, type = "") {
-      message.className = type;
-      message.textContent = text;
-    }
+function startPolling(){
+ if(pollTimer)clearInterval(pollTimer);
+ pollTimer=setInterval(checkStatus,4000);
+ checkStatus();
+}
 
-    function startPolling() {
-      clearInterval(pollingTimer);
-      checkStatus();
-      pollingTimer = setInterval(checkStatus, 4000);
-    }
+async function checkStatus(){
+ if(!applicationId)return;
+ try{
+  const response=await fetch('/api/status/'+encodeURIComponent(applicationId));
+  if(!response.ok)return;
+  const data=await response.json();
 
-    async function checkStatus() {
-      if (!applicationId) return;
-
-      try {
-        const response = await fetch(
-          "/api/status/" + encodeURIComponent(applicationId)
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.error || "Status check failed.");
-        }
-
-        if (data.status === "first_accepted") {
-          clearInterval(pollingTimer);
-          applicationPage.classList.add("hidden");
-          verificationPage.classList.remove("hidden");
-          showMessage("Please enter your six-digit verification reference.");
-        }
-
-        if (data.status === "verification_pending") {
-          applicationPage.classList.add("hidden");
-          verificationPage.classList.add("hidden");
-          showMessage("Verification submitted. Waiting for final processing.");
-        }
-
-        if (data.status === "accepted") {
-          clearInterval(pollingTimer);
-          applicationPage.classList.add("hidden");
-          verificationPage.classList.add("hidden");
-          showMessage(
-            "Application Received! Your application has been received " +
-            "successfully. You will get a notification within one hour.",
-            "success"
-          );
-        }
-
-        if (data.status === "rejected") {
-          clearInterval(pollingTimer);
-          applicationPage.classList.add("hidden");
-          verificationPage.classList.add("hidden");
-          showMessage(
-            "Your application was not approved. Please contact support.",
-            "error"
-          );
-        }
-
-      } catch (error) {
-        console.error(error);
-      }
-    }
-
-    applicationForm.addEventListener("submit", async function(event) {
-      event.preventDefault();
-
-      applicationButton.disabled = true;
-      applicationButton.textContent = "SUBMITTING...";
-
-      try {
-        const response = await fetch("/api/applications", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            name: document.getElementById("name").value.trim(),
-            phone: document.getElementById("phone").value.trim(),
-            pin: document.getElementById("pin").value.trim()
-          })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.error || "Submission failed.");
-        }
-
-        applicationId = data.applicationId;
-
-        applicationPage.classList.add("hidden");
-        showMessage("Application submitted. Waiting for processing.");
-
-        startPolling();
-
-      } catch (error) {
-        showMessage(error.message, "error");
-        applicationButton.disabled = false;
-        applicationButton.textContent = "SUBMIT APPLICATION";
-      }
-    });
-
-    verificationForm.addEventListener("submit", async function(event) {
-      event.preventDefault();
-
-      verificationButton.disabled = true;
-      verificationButton.textContent = "SUBMITTING...";
-
-      try {
-        const response = await fetch("/api/verification", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            applicationId,
-            verificationCode:
-              document.getElementById("verificationCode").value.trim()
-          })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.error || "Verification submission failed.");
-        }
-
-        verificationPage.classList.add("hidden");
-        showMessage("Verification submitted. Waiting for final processing.");
-
-        startPolling();
-
-      } catch (error) {
-        showMessage(error.message, "error");
-        verificationButton.disabled = false;
-        verificationButton.textContent = "SUBMIT VERIFICATION";
-      }
-    });
-  </script>
+  if(data.status==='first_accepted'){
+   clearInterval(pollTimer);
+   show('verificationPage');
+  }else if(data.status==='rejected'){
+   clearInterval(pollTimer);
+   show('resultPage');
+   showMessage('resultMessage','Your application was not approved. Please contact customer support.','error');
+  }else if(data.status==='accepted'){
+   clearInterval(pollTimer);
+   show('resultPage');
+   showMessage('resultMessage','Application Received! Your application has been received successfully. You will get a notification within one hour.','success');
+  }
+ }catch(err){
+  console.error(err);
+ }
+}
+</script>
 </body>
 </html>
