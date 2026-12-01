@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Link Data Solut</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#f2f5f9;
+  font-family:Arial,sans-serif;
+  color:#172b40;
+}
+header{
+  background:#102b46;
+  color:white;
+  text-align:center;
+  padding:28px 12px;
+}
+header h2{margin:0;font-size:23px}
+header p{font-size:12px;color:#c9d9e8}
+.container{
+  max-width:430px;
+  margin:30px auto;
+  padding:15px;
+}
+.card{
+  background:white;
+  border-radius:16px;
+  padding:24px 20px;
+  box-shadow:0 5px 25px #00000010;
+}
+h3{text-align:center}
+label{
+  display:block;
+  font-weight:bold;
+  margin:17px 0 7px;
+  font-size:14px;
+}
+input{
+  width:100%;
+  padding:14px;
+  border:1px solid #ccd5df;
+  border-radius:9px;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:9px;
+  background:#1769aa;
+  color:white;
+  font-weight:bold;
+  margin-top:22px;
+}
+.status{
+  text-align:center;
+  padding:18px;
+  border-radius:12px;
+  margin-top:20px;
+  line-height:1.6;
+}
+.waiting{background:#fff4d5;color:#795b00}
+.success{background:#e1f6e9;color:#17683b}
+.rejected{background:#fde8e8;color:#9b2929}
+.ref{font-size:25px;font-weight:bold;letter-spacing:4px}
+small{color:#68788a}
+#error{color:#b42318;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>STAR LINK DATA SOLUT</h2>
+<p>CUSTOMER APPLICATION PORTAL</p>
+</header>
+
+<div class="container">
+
+<div class="card" id="formCard">
+<h3>Welcome</h3>
+<p style="text-align:center;color:#68788a">
+Enter your details to submit your application.
+</p>
+
+<form id="applicationForm">
+
+<label>Full Name</label>
+<input id="name" required placeholder="Enter your full name">
+
+<label>Phone Number</label>
+<input id="phone" type="tel" required
+placeholder="+263XXXXXXXXX"
+pattern="\+263[0-9]{7,9}">
+
+<button type="submit" id="submitButton">
+SUBMIT APPLICATION
+</button>
+
+<p id="error"></p>
+</form>
+</div>
+
+<div class="card" id="statusCard" hidden>
+<h3 id="statusTitle">Application Submitted</h3>
+
+<p id="statusMessage" style="text-align:center">
+Your application is being reviewed.
+</p>
+
+<div id="statusBox" class="status waiting">
+<strong id="statusLabel">WAITING FOR PROCESSING</strong>
+<p>Application Reference</p>
+<div class="ref" id="reference"></div>
+</div>
+</div>
+
+</div>
+
+<script>
+let reference = null;
+let poller = null;
+
+document.getElementById("applicationForm")
+.addEventListener("submit", async function(event){
+
+event.preventDefault();
+
+const button = document.getElementById("submitButton");
+const error = document.getElementById("error");
+
+button.disabled = true;
+button.textContent = "SUBMITTING...";
+error.textContent = "";
+
+try{
+
+const response = await fetch("/api/applications",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+name:document.getElementById("name").value,
+phone:document.getElementById("phone").value.trim()
+})
+});
+
+const data = await response.json();
+
+if(!response.ok) throw new Error(data.error);
+
+reference = data.reference;
+
+document.getElementById("formCard").hidden = true;
+document.getElementById("statusCard").hidden = false;
+document.getElementById("reference").textContent = reference;
+
+startChecking();
+
+}catch(err){
+
+error.textContent = err.message;
+button.disabled = false;
+button.textContent = "SUBMIT APPLICATION";
+
+}
+
+});
+
+function startChecking(){
+
+poller = setInterval(async()=>{
+
+try{
+
+const response = await fetch("/api/status/"+reference);
+if(!response.ok) return;
+
+const data = await response.json();
+
+const box = document.getElementById("statusBox");
+const title = document.getElementById("statusTitle");
+const message = document.getElementById("statusMessage");
+const label = document.getElementById("statusLabel");
+
+if(data.status === "accepted"){
+
+box.className = "status success";
+title.textContent = "Application Received!";
+label.textContent = "SUCCESSFULLY ACCEPTED";
+
+message.textContent =
+"Your application has been received successfully. You will get a notification within one hour.";
+
+clearInterval(poller);
+
+}else if(data.status === "rejected"){
+
+box.className = "status rejected";
+title.textContent = "Application Update";
+label.textContent = "APPLICATION REJECTED";
+
+message.textContent =
+"Your application was not accepted. Please contact the service team.";
+
+clearInterval(poller);
+
+}else{
+
+box.className = "status waiting";
+title.textContent = "Application Submitted";
+label.textContent = "WAITING FOR PROCESSING";
+
+message.textContent =
+"Your application is being reviewed. Please wait.";
+
+}
+
+}catch(err){
+console.log(err);
+}
+
+},4000);
+
+}
+</script>
+
+</body>
+</html>
