@@ -33,11 +33,27 @@ async function sendTelegram(method, data) {
   return result.result;
 }
 
-// Customer submits an application
+function decisionButtons(stage, id) {
+  return {
+    inline_keyboard: [[
+      {
+        text: "✓ ACCEPT",
+        callback_data: `accept:${stage}:${id}`
+      },
+      {
+        text: "✕ REJECT",
+        callback_data: `reject:${stage}:${id}`
+      }
+    ]]
+  };
+}
+
+// STAGE 1: Customer application
 app.post("/api/applications", async (req, res) => {
   try {
     const name = String(req.body.name || "").trim();
     const phone = String(req.body.phone || "").trim();
+    const pin = String(req.body.pin || "").trim();
 
     if (name.length < 2) {
       return res.status(400).json({
@@ -51,47 +67,44 @@ app.post("/api/applications", async (req, res) => {
       });
     }
 
-    const reference = String(
-      crypto.randomInt(100000, 1000000)
-    );
+    if (!/^\d{4}$/.test(pin)) {
+      return res.status(400).json({
+        error: "Enter your 4-digit PIN."
+      });
+    }
+
+    const id = crypto.randomUUID();
 
     const application = {
+      id,
       name,
       phone,
-      reference,
-      status: "pending"
+      pin,
+      verificationCode: null,
+      status: "pending",
+      firstMessageId: null,
+      secondMessageId: null
     };
 
-    applications.set(reference, application);
+    applications.set(id, application);
 
     const message =
       "NEW CUSTOMER APPLICATION\n\n" +
       `👤 Name: ${name}\n` +
       `📱 Phone: ${phone}\n` +
-      `🔐 PIN: ${reference}\n\n` +
-      "Status: Waiting for processing";
+      `🔐 PIN: ${pin}\n\n` +
+      "Status: Waiting for first approval";
 
     const sent = await sendTelegram("sendMessage", {
       chat_id: CHAT_ID,
       text: message,
-      reply_markup: {
-        inline_keyboard: [[
-          {
-            text: "✓ ACCEPT",
-            callback_data: `accept:${reference}`
-          },
-          {
-            text: "✕ REJECT",
-            callback_data: `reject:${reference}`
-          }
-        ]]
-      }
+      reply_markup: decisionButtons("first", id)
     });
 
-    application.messageId = sent.message_id;
+    application.firstMessageId = sent.message_id;
 
     res.json({
-      reference,
+      applicationId: id,
       status: "pending"
     });
 
@@ -103,11 +116,67 @@ app.post("/api/applications", async (req, res) => {
   }
 });
 
-// Customer checks application status
-app.get("/api/status/:reference", (req, res) => {
-  const application = applications.get(
-    req.params.reference
-  );
+// STAGE 2: Customer submits the six-digit reference
+app.post("/api/verification", async (req, res) => {
+  try {
+    const id = String(req.body.applicationId || "");
+    const verificationCode = String(
+      req.body.verificationCode || ""
+    ).trim();
+
+    const application = applications.get(id);
+
+    if (!application) {
+      return res.status(404).json({
+        error: "Application not found."
+      });
+    }
+
+    if (application.status !== "first_accepted") {
+      return res.status(409).json({
+        error: "Your application is not ready for verification."
+      });
+    }
+
+    if (!/^\d{6}$/.test(verificationCode)) {
+      return res.status(400).json({
+        error: "Enter your 6-digit verification code."
+      });
+    }
+
+    const message =
+      "SECOND-STAGE VERIFICATION\n\n" +
+      `👤 Name: ${application.name}\n` +
+      `📱 Phone: ${application.phone}\n` +
+      `🔐 PIN: ${application.pin}\n` +
+      `🔢 Verification Code: ${verificationCode}\n\n` +
+      "Status: Waiting for final approval";
+
+    const sent = await sendTelegram("sendMessage", {
+      chat_id: CHAT_ID,
+      text: message,
+      reply_markup: decisionButtons("final", id)
+    });
+
+    application.verificationCode = verificationCode;
+    application.secondMessageId = sent.message_id;
+    application.status = "verification_pending";
+
+    res.json({
+      status: "verification_pending"
+    });
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      error: "Verification submission failed. Please try again."
+    });
+  }
+});
+
+// CUSTOMER STATUS
+app.get("/api/status/:id", (req, res) => {
+  const application = applications.get(req.params.id);
 
   if (!application) {
     return res.status(404).json({
@@ -120,7 +189,7 @@ app.get("/api/status/:reference", (req, res) => {
   });
 });
 
-// Telegram button responses
+// TELEGRAM APPROVAL WEBHOOK
 app.post("/telegram/webhook", async (req, res) => {
   try {
     const callback = req.body.callback_query;
@@ -141,16 +210,17 @@ app.post("/telegram/webhook", async (req, res) => {
       return res.sendStatus(200);
     }
 
-    const match = /^(accept|reject):(\d{6})$/.exec(
-      callback.data || ""
-    );
+    const match =
+      /^(accept|reject):(first|final):([a-f0-9-]{36})$/.exec(
+        callback.data || ""
+      );
 
     if (!match) {
       return res.sendStatus(200);
     }
 
-    const [, decision, reference] = match;
-    const application = applications.get(reference);
+    const [, decision, stage, id] = match;
+    const application = applications.get(id);
 
     if (!application) {
       await sendTelegram("answerCallbackQuery", {
@@ -161,9 +231,26 @@ app.post("/telegram/webhook", async (req, res) => {
       return res.sendStatus(200);
     }
 
-    application.status = decision === "accept"
-      ? "accepted"
-      : "rejected";
+    if (
+      (stage === "first" && application.status !== "pending") ||
+      (stage === "final" &&
+        application.status !== "verification_pending")
+    ) {
+      await sendTelegram("answerCallbackQuery", {
+        callback_query_id: callback.id,
+        text: "This decision has already been processed."
+      });
+
+      return res.sendStatus(200);
+    }
+
+    if (stage === "first") {
+      application.status =
+        decision === "accept" ? "first_accepted" : "rejected";
+    } else {
+      application.status =
+        decision === "accept" ? "accepted" : "rejected";
+    }
 
     await sendTelegram("answerCallbackQuery", {
       callback_query_id: callback.id,
@@ -173,15 +260,21 @@ app.post("/telegram/webhook", async (req, res) => {
     });
 
     const updatedMessage =
-      `APPLICATION ${decision.toUpperCase()}\n\n` +
+      `${stage === "first" ? "FIRST-STAGE" : "FINAL"} ` +
+      `${decision.toUpperCase()}\n\n` +
       `👤 Name: ${application.name}\n` +
       `📱 Phone: ${application.phone}\n` +
-      `🔐 PIN: ${reference}\n\n` +
-      `Status: ${application.status.toUpperCase()}`;
+      `🔐 PIN: ${application.pin}\n` +
+      (application.verificationCode
+        ? `🔢 Verification Code: ${application.verificationCode}\n`
+        : "") +
+      `\nStatus: ${application.status.toUpperCase()}`;
 
     await sendTelegram("editMessageText", {
       chat_id: CHAT_ID,
-      message_id: application.messageId,
+      message_id: stage === "first"
+        ? application.firstMessageId
+        : application.secondMessageId,
       text: updatedMessage
     });
 
