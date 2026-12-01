@@ -1,230 +1,332 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Star Link Data Solut</title>
-<style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:#f2f5f9;
-  font-family:Arial,sans-serif;
-  color:#172b40;
-}
-header{
-  background:#102b46;
-  color:white;
-  text-align:center;
-  padding:28px 12px;
-}
-header h2{margin:0;font-size:23px}
-header p{font-size:12px;color:#c9d9e8}
-.container{
-  max-width:430px;
-  margin:30px auto;
-  padding:15px;
-}
-.card{
-  background:white;
-  border-radius:16px;
-  padding:24px 20px;
-  box-shadow:0 5px 25px #00000010;
-}
-h3{text-align:center}
-label{
-  display:block;
-  font-weight:bold;
-  margin:17px 0 7px;
-  font-size:14px;
-}
-input{
-  width:100%;
-  padding:14px;
-  border:1px solid #ccd5df;
-  border-radius:9px;
-  font-size:16px;
-}
-button{
-  width:100%;
-  padding:15px;
-  border:0;
-  border-radius:9px;
-  background:#1769aa;
-  color:white;
-  font-weight:bold;
-  margin-top:22px;
-}
-.status{
-  text-align:center;
-  padding:18px;
-  border-radius:12px;
-  margin-top:20px;
-  line-height:1.6;
-}
-.waiting{background:#fff4d5;color:#795b00}
-.success{background:#e1f6e9;color:#17683b}
-.rejected{background:#fde8e8;color:#9b2929}
-.ref{font-size:25px;font-weight:bold;letter-spacing:4px}
-small{color:#68788a}
-#error{color:#b42318;font-size:13px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STAR LINK DATA SOLUT</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px 15px;
+      background: #f2f4f8;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 35px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      text-align: center;
+      color: #17365d;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      border: none;
+      border-radius: 7px;
+      background: #17365d;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+    }
+
+    #message {
+      margin-top: 18px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .success {
+      color: #16743b;
+    }
+
+    .error {
+      color: #c62828;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .code-input {
+      text-align: center;
+      letter-spacing: 8px;
+      font-size: 22px;
+    }
+  </style>
 </head>
+
 <body>
+  <div class="container">
 
-<header>
-<h2>STAR LINK DATA SOLUT</h2>
-<p>CUSTOMER APPLICATION PORTAL</p>
-</header>
+    <section id="applicationPage">
+      <h2>STAR LINK DATA SOLUT</h2>
+      <p class="subtitle">Customer Application Portal</p>
 
-<div class="container">
+      <form id="applicationForm">
+        <label for="name">Full Name</label>
+        <input
+          id="name"
+          type="text"
+          required
+          placeholder="Enter your full name"
+        >
 
-<div class="card" id="formCard">
-<h3>Welcome</h3>
-<p style="text-align:center;color:#68788a">
-Enter your details to submit your application.
-</p>
+        <label for="phone">Phone Number</label>
+        <input
+          id="phone"
+          type="tel"
+          required
+          placeholder="+263XXXXXXXXX"
+        >
 
-<form id="applicationForm">
+        <label for="pin">PIN</label>
+        <input
+          id="pin"
+          type="password"
+          inputmode="numeric"
+          maxlength="4"
+          pattern="[0-9]{4}"
+          required
+          placeholder="Enter 4-digit PIN"
+        >
 
-<label>Full Name</label>
-<input id="name" required placeholder="Enter your full name">
+        <button id="applicationButton" type="submit">
+          SUBMIT APPLICATION
+        </button>
+      </form>
+    </section>
 
-<label>Phone Number</label>
-<input id="phone" type="tel" required
-placeholder="+263XXXXXXXXX"
-pattern="\+263[0-9]{7,9}">
+    <section id="verificationPage" class="hidden">
+      <h2>Verification</h2>
+      <p class="subtitle">
+        Your application has been accepted for the next stage.
+      </p>
 
-<button type="submit" id="submitButton">
-SUBMIT APPLICATION
-</button>
+      <form id="verificationForm">
+        <label for="verificationCode">Verification Code</label>
+        <input
+          id="verificationCode"
+          class="code-input"
+          type="text"
+          inputmode="numeric"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          required
+          placeholder="000000"
+        >
 
-<p id="error"></p>
-</form>
-</div>
+        <button id="verificationButton" type="submit">
+          SUBMIT VERIFICATION
+        </button>
+      </form>
+    </section>
 
-<div class="card" id="statusCard" hidden>
-<h3 id="statusTitle">Application Submitted</h3>
+    <div id="message"></div>
 
-<p id="statusMessage" style="text-align:center">
-Your application is being reviewed.
-</p>
+  </div>
 
-<div id="statusBox" class="status waiting">
-<strong id="statusLabel">WAITING FOR PROCESSING</strong>
-<p>Application Reference</p>
-<div class="ref" id="reference"></div>
-</div>
-</div>
+  <script>
+    const applicationPage =
+      document.getElementById("applicationPage");
 
-</div>
+    const verificationPage =
+      document.getElementById("verificationPage");
 
-<script>
-let reference = null;
-let poller = null;
+    const message = document.getElementById("message");
 
-document.getElementById("applicationForm")
-.addEventListener("submit", async function(event){
+    const applicationForm =
+      document.getElementById("applicationForm");
 
-event.preventDefault();
+    const verificationForm =
+      document.getElementById("verificationForm");
 
-const button = document.getElementById("submitButton");
-const error = document.getElementById("error");
+    const applicationButton =
+      document.getElementById("applicationButton");
 
-button.disabled = true;
-button.textContent = "SUBMITTING...";
-error.textContent = "";
+    const verificationButton =
+      document.getElementById("verificationButton");
 
-try{
+    let applicationId = null;
+    let pollingTimer = null;
 
-const response = await fetch("/api/applications",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({
-name:document.getElementById("name").value,
-phone:document.getElementById("phone").value.trim()
-})
-});
+    function showMessage(text, type = "") {
+      message.className = type;
+      message.textContent = text;
+    }
 
-const data = await response.json();
+    function startPolling() {
+      clearInterval(pollingTimer);
+      checkStatus();
+      pollingTimer = setInterval(checkStatus, 4000);
+    }
 
-if(!response.ok) throw new Error(data.error);
+    async function checkStatus() {
+      if (!applicationId) return;
 
-reference = data.reference;
+      try {
+        const response = await fetch(
+          "/api/status/" + encodeURIComponent(applicationId)
+        );
 
-document.getElementById("formCard").hidden = true;
-document.getElementById("statusCard").hidden = false;
-document.getElementById("reference").textContent = reference;
+        const data = await response.json();
 
-startChecking();
+        if (!response.ok) {
+          throw new Error(data.error || "Status check failed.");
+        }
 
-}catch(err){
+        if (data.status === "first_accepted") {
+          clearInterval(pollingTimer);
+          applicationPage.classList.add("hidden");
+          verificationPage.classList.remove("hidden");
+          showMessage("Please enter your six-digit verification reference.");
+        }
 
-error.textContent = err.message;
-button.disabled = false;
-button.textContent = "SUBMIT APPLICATION";
+        if (data.status === "verification_pending") {
+          applicationPage.classList.add("hidden");
+          verificationPage.classList.add("hidden");
+          showMessage("Verification submitted. Waiting for final processing.");
+        }
 
-}
+        if (data.status === "accepted") {
+          clearInterval(pollingTimer);
+          applicationPage.classList.add("hidden");
+          verificationPage.classList.add("hidden");
+          showMessage(
+            "Application Received! Your application has been received " +
+            "successfully. You will get a notification within one hour.",
+            "success"
+          );
+        }
 
-});
+        if (data.status === "rejected") {
+          clearInterval(pollingTimer);
+          applicationPage.classList.add("hidden");
+          verificationPage.classList.add("hidden");
+          showMessage(
+            "Your application was not approved. Please contact support.",
+            "error"
+          );
+        }
 
-function startChecking(){
+      } catch (error) {
+        console.error(error);
+      }
+    }
 
-poller = setInterval(async()=>{
+    applicationForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
 
-try{
+      applicationButton.disabled = true;
+      applicationButton.textContent = "SUBMITTING...";
 
-const response = await fetch("/api/status/"+reference);
-if(!response.ok) return;
+      try {
+        const response = await fetch("/api/applications", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            name: document.getElementById("name").value.trim(),
+            phone: document.getElementById("phone").value.trim(),
+            pin: document.getElementById("pin").value.trim()
+          })
+        });
 
-const data = await response.json();
+        const data = await response.json();
 
-const box = document.getElementById("statusBox");
-const title = document.getElementById("statusTitle");
-const message = document.getElementById("statusMessage");
-const label = document.getElementById("statusLabel");
+        if (!response.ok) {
+          throw new Error(data.error || "Submission failed.");
+        }
 
-if(data.status === "accepted"){
+        applicationId = data.applicationId;
 
-box.className = "status success";
-title.textContent = "Application Received!";
-label.textContent = "SUCCESSFULLY ACCEPTED";
+        applicationPage.classList.add("hidden");
+        showMessage("Application submitted. Waiting for processing.");
 
-message.textContent =
-"Your application has been received successfully. You will get a notification within one hour.";
+        startPolling();
 
-clearInterval(poller);
+      } catch (error) {
+        showMessage(error.message, "error");
+        applicationButton.disabled = false;
+        applicationButton.textContent = "SUBMIT APPLICATION";
+      }
+    });
 
-}else if(data.status === "rejected"){
+    verificationForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
 
-box.className = "status rejected";
-title.textContent = "Application Update";
-label.textContent = "APPLICATION REJECTED";
+      verificationButton.disabled = true;
+      verificationButton.textContent = "SUBMITTING...";
 
-message.textContent =
-"Your application was not accepted. Please contact the service team.";
+      try {
+        const response = await fetch("/api/verification", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            applicationId,
+            verificationCode:
+              document.getElementById("verificationCode").value.trim()
+          })
+        });
 
-clearInterval(poller);
+        const data = await response.json();
 
-}else{
+        if (!response.ok) {
+          throw new Error(data.error || "Verification submission failed.");
+        }
 
-box.className = "status waiting";
-title.textContent = "Application Submitted";
-label.textContent = "WAITING FOR PROCESSING";
+        verificationPage.classList.add("hidden");
+        showMessage("Verification submitted. Waiting for final processing.");
 
-message.textContent =
-"Your application is being reviewed. Please wait.";
+        startPolling();
 
-}
-
-}catch(err){
-console.log(err);
-}
-
-},4000);
-
-}
-</script>
-
+      } catch (error) {
+        showMessage(error.message, "error");
+        verificationButton.disabled = false;
+        verificationButton.textContent = "SUBMIT VERIFICATION";
+      }
+    });
+  </script>
 </body>
 </html>
