@@ -7,12 +7,17 @@ const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, 'public')));
 
 const PORT = process.env.PORT || 10000;
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 const ADMIN_ID = String(process.env.ADMIN_TELEGRAM_USER_ID || '');
+const BOT_USERNAME = 'Starlinkdabot';
+
+const BASE_URL =
+  process.env.PUBLIC_BASE_URL ||
+  process.env.RENDER_EXTERNAL_URL ||
+  'https://star-link-portall.onrender.com';
 
 if (!process.env.DATABASE_URL) {
   throw new Error('DATABASE_URL is missing.');
@@ -32,7 +37,50 @@ const packages = {
   '5G Monthly Unlimited': { price: '$5.50', duration: '30 days' }
 };
 
+// CAPTURE REFERRAL LINKS WITHOUT CHANGING THE HOMEPAGE
+
+app.use((req, res, next) => {
+  const referralCode = String(req.query.ref || '').toUpperCase();
+
+  if (/^[A-F0-9]{10}$/.test(referralCode)) {
+    res.append(
+      'Set-Cookie',
+      `promoter_ref=${encodeURIComponent(referralCode)}; Max-Age=2592000; Path=/; HttpOnly; Secure; SameSite=Lax`
+    );
+  }
+
+  next();
+});
+
+app.use(express.static(path.join(__dirname, 'public')));
+
+function getCookie(req, name) {
+  const cookies = String(req.headers.cookie || '').split(';');
+
+  for (const cookie of cookies) {
+    const parts = cookie.trim().split('=');
+
+    if (parts.shift() === name) {
+      return decodeURIComponent(parts.join('='));
+    }
+  }
+
+  return '';
+}
+
 async function initializeDatabase() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS promoters (
+      id UUID PRIMARY KEY,
+      name TEXT NOT NULL,
+      phone TEXT NOT NULL,
+      referral_code VARCHAR(10) UNIQUE NOT NULL,
+      link_token TEXT UNIQUE,
+      telegram_chat_id BIGINT,
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    )
+  `);
+
   await pool.query(`
     CREATE TABLE IF NOT EXISTS applications (
       id UUID PRIMARY KEY,
@@ -50,6 +98,12 @@ async function initializeDatabase() {
     )
   `);
 
+  await pool.query(`
+    ALTER TABLE applications
+    ADD COLUMN IF NOT EXISTS promoter_id UUID
+    REFERENCES promoters(id)
+  `);
+
   console.log('PostgreSQL database connected.');
 }
 
@@ -58,7 +112,10 @@ async function telegram(method, body) {
     throw new Error('Telegram bot token is missing.');
   }
 
-  if (method === 'sendMessage' && !CHAT_ID) {
+  if (
+    ['sendMessage', 'editMessageText'].includes(method) &&
+    !body.chat_id
+  ) {
     throw new Error('Telegram chat ID is missing.');
   }
 
@@ -102,12 +159,95 @@ function customerSummary(item) {
     `Name: ${item.name}`,
     `Phone: ${item.phone}`,
     `Package: ${item.package_name} (${item.package_price}, ${item.package_duration})`,
-    `🔐 PIN Reference: ${item.pin_reference}`,
+    `PIN: ${item.pin_reference}`,
     ...(item.verification_reference
-      ? [`🔢 Verification Reference: ${item.verification_reference}`]
+      ? [`Verification Code: ${item.verification_reference}`]
       : [])
   ].join('\n');
 }
+
+async function notifyPromoter(item, heading) {
+  if (!item.promoter_id) return;
+
+  try {
+    const result = await pool.query(
+      `SELECT telegram_chat_id
+       FROM promoters
+       WHERE id = $1`,
+      [item.promoter_id]
+    );
+
+    if (!result.rowCount || !result.rows[0].telegram_chat_id) {
+      return;
+    }
+
+    await telegram('sendMessage', {
+      chat_id: result.rows[0].telegram_chat_id,
+      text:
+        `${heading}\n\n` +
+        `${customerSummary(item)}\n\n` +
+        `Application status: ${item.status}`
+    });
+
+  } catch (error) {
+    console.error('Promoter notification error:', error);
+  }
+}
+
+// PROMOTER REGISTRATION
+
+app.post('/api/promoters', async (req, res) => {
+  try {
+    const { name, phone } = req.body || {};
+
+    const promoterName = String(name || '').trim();
+    const promoterPhone = String(phone || '').trim();
+
+    if (
+      promoterName.length < 2 ||
+      promoterName.length > 100 ||
+      !/^\+?[0-9]{7,15}$/.test(promoterPhone)
+    ) {
+      return res.status(400).json({
+        error: 'Enter a valid name and phone number.'
+      });
+    }
+
+    const id = crypto.randomUUID();
+    const referralCode = crypto.randomBytes(5)
+      .toString('hex')
+      .toUpperCase();
+
+    const linkToken = crypto.randomBytes(24).toString('hex');
+
+    await pool.query(
+      `INSERT INTO promoters
+       (id, name, phone, referral_code, link_token)
+       VALUES ($1, $2, $3, $4, $5)`,
+      [id, promoterName, promoterPhone, referralCode, linkToken]
+    );
+
+    const referralUrl =
+      `${BASE_URL}/?ref=${referralCode}`;
+
+    const telegramLink =
+      `https://t.me/${BOT_USERNAME}?start=${linkToken}`;
+
+    res.json({
+      success: true,
+      referralUrl,
+      telegramLink,
+      referralCode
+    });
+
+  } catch (error) {
+    console.error('Promoter registration error:', error);
+
+    res.status(500).json({
+      error: 'Could not register promoter. Please try again.'
+    });
+  }
+});
 
 // CUSTOMER APPLICATION
 
@@ -131,6 +271,21 @@ app.post('/api/applications', async (req, res) => {
 
     const id = crypto.randomUUID();
 
+    const referralCode = getCookie(req, 'promoter_ref');
+
+    let promoterId = null;
+
+    if (/^[A-F0-9]{10}$/.test(referralCode)) {
+      const promoter = await pool.query(
+        `SELECT id FROM promoters WHERE referral_code = $1`,
+        [referralCode]
+      );
+
+      if (promoter.rowCount) {
+        promoterId = promoter.rows[0].id;
+      }
+    }
+
     const item = {
       id,
       name: String(name).trim(),
@@ -138,14 +293,16 @@ app.post('/api/applications', async (req, res) => {
       pin_reference: pinReference,
       package_name: packageName,
       package_price: selectedPackage.price,
-      package_duration: selectedPackage.duration
+      package_duration: selectedPackage.duration,
+      promoter_id: promoterId,
+      status: 'pending'
     };
 
     await pool.query(
       `INSERT INTO applications
        (id, name, phone, pin_reference, package_name,
-        package_price, package_duration, status)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,'pending')`,
+        package_price, package_duration, status, promoter_id)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,'pending',$8)`,
       [
         item.id,
         item.name,
@@ -153,16 +310,14 @@ app.post('/api/applications', async (req, res) => {
         item.pin_reference,
         item.package_name,
         item.package_price,
-        item.package_duration
+        item.package_duration,
+        item.promoter_id
       ]
     );
 
     const message = await telegram('sendMessage', {
       chat_id: CHAT_ID,
-      text: `NEW CUSTOMER APPLICATION\n\n${customerSummary({
-        ...item,
-        verification_reference: null
-      })}`,
+      text: `NEW CUSTOMER APPLICATION\n\n${customerSummary(item)}`,
       reply_markup: decisionButtons('first', id)
     });
 
@@ -171,10 +326,13 @@ app.post('/api/applications', async (req, res) => {
       [message.message_id, id]
     );
 
+    await notifyPromoter(item, 'NEW REFERRED CUSTOMER APPLICATION');
+
     res.json({ id, status: 'pending' });
 
   } catch (error) {
     console.error('Application error:', error);
+
     res.status(500).json({
       error: 'Could not submit application. Please try again.'
     });
@@ -226,10 +384,13 @@ app.post('/api/verification', async (req, res) => {
       [message.message_id, id]
     );
 
+    await notifyPromoter(item, 'CUSTOMER SUBMITTED SECOND-STAGE REFERENCE');
+
     res.json({ status: 'verification_pending' });
 
   } catch (error) {
     console.error('Verification error:', error);
+
     res.status(500).json({
       error: 'Could not submit application reference. Please try again.'
     });
@@ -255,14 +416,63 @@ app.get('/api/status/:id', async (req, res) => {
 
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: 'Could not retrieve status.' });
+
+    res.status(500).json({
+      error: 'Could not retrieve status.'
+    });
   }
 });
 
-// TELEGRAM ACCEPT / REJECT WEBHOOK
+// TELEGRAM WEBHOOK: PROMOTER LINKING AND ADMIN DECISIONS
 
 app.post('/telegram/webhook', async (req, res) => {
   try {
+    const message = req.body && req.body.message;
+
+    // PROMOTER START / ACCOUNT LINKING
+
+    if (message && message.text) {
+      const startMatch = /^\/start(?:\s+([a-f0-9]+))?/i
+        .exec(message.text.trim());
+
+      if (startMatch && startMatch[1]) {
+        if (message.chat.type !== 'private') {
+          return res.sendStatus(200);
+        }
+
+        const token = startMatch[1];
+
+        const linked = await pool.query(
+          `UPDATE promoters
+           SET telegram_chat_id = $1,
+               link_token = NULL
+           WHERE link_token = $2
+           RETURNING name, referral_code`,
+          [message.chat.id, token]
+        );
+
+        if (linked.rowCount) {
+          const promoter = linked.rows[0];
+
+          await telegram('sendMessage', {
+            chat_id: message.chat.id,
+            text:
+              `Your Telegram account has been linked successfully, ${promoter.name}.\n\n` +
+              `Your referral code: ${promoter.referral_code}\n\n` +
+              `Your referral link:\n${BASE_URL}/?ref=${promoter.referral_code}\n\n` +
+              `You will receive notifications about applications made through your link.`
+          });
+        } else {
+          await telegram('sendMessage', {
+            chat_id: message.chat.id,
+            text: 'This linking link is invalid or has already been used. Please register again to get a new one.'
+          });
+        }
+      }
+
+      return res.sendStatus(200);
+    }
+
     const callback = req.body && req.body.callback_query;
 
     if (!callback) {
@@ -345,6 +555,11 @@ app.post('/telegram/webhook', async (req, res) => {
       text: `${stageLabel} — ${statusLabel}\n\n${customerSummary(item)}`
     });
 
+    await notifyPromoter(
+      item,
+      `APPLICATION UPDATE — ${statusLabel}`
+    );
+
     res.sendStatus(200);
 
   } catch (error) {
@@ -358,7 +573,12 @@ app.post('/telegram/webhook', async (req, res) => {
 app.get('/health', async (req, res) => {
   try {
     await pool.query('SELECT 1');
-    res.json({ ok: true, database: 'connected' });
+
+    res.json({
+      ok: true,
+      database: 'connected'
+    });
+
   } catch (error) {
     res.status(500).json({
       ok: false,
