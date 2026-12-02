@@ -40,12 +40,12 @@ input:focus{outline:2px solid #8db8ff;border-color:var(--blue)}
 .foot{text-align:center;color:var(--muted);font-size:12px;margin:18px 0 4px}
 .code-input{text-align:center;letter-spacing:8px;font-size:22px}
 
-/* PLEASE WAIT OVERLAY */
+/* WAITING SPINNER */
 .wait-overlay{
  position:fixed;
  inset:0;
  z-index:9999;
- background:rgba(7,27,82,.72);
+ background:rgba(7,27,82,.78);
  display:flex;
  align-items:center;
  justify-content:center;
@@ -54,40 +54,50 @@ input:focus{outline:2px solid #8db8ff;border-color:var(--blue)}
 .wait-box{
  background:white;
  border-radius:15px;
- padding:28px 35px;
+ padding:30px 35px;
  text-align:center;
- min-width:190px;
+ min-width:210px;
  box-shadow:0 10px 35px #0003;
 }
 .wait-spinner{
- width:48px;
- height:48px;
+ width:52px;
+ height:52px;
  border:5px solid #dbeafe;
  border-top:5px solid var(--blue);
  border-radius:50%;
  animation:waitRotate .8s linear infinite;
- margin:0 auto 15px;
+ margin:0 auto 17px;
 }
 .wait-text{
  color:var(--navy);
- font-size:16px;
+ font-size:17px;
  font-weight:800;
  letter-spacing:1px;
+}
+.wait-subtext{
+ color:var(--muted);
+ font-size:13px;
+ margin-top:9px;
 }
 @keyframes waitRotate{
  to{transform:rotate(360deg)}
 }
 
-@media(min-width:700px){.packages{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:10px}}
+@media(min-width:700px){
+ .packages{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .wrap{padding:10px}
+}
 </style>
 </head>
 
 <body>
 
-<div id="waitOverlay" class="wait-overlay hidden" aria-live="polite" aria-label="Please wait">
+<!-- WAITING SCREEN -->
+<div id="waitOverlay" class="wait-overlay hidden">
  <div class="wait-box">
   <div class="wait-spinner"></div>
   <div class="wait-text">PLEASE WAIT...</div>
+  <div class="wait-subtext">Your application is being reviewed.</div>
  </div>
 </div>
 
@@ -144,11 +154,13 @@ input:focus{outline:2px solid #8db8ff;border-color:var(--blue)}
 <section id="verificationPage" class="card hidden">
 <h1>Verification</h1>
 <p class="subtitle">Enter the 6-digit verification code provided to you.</p>
+
 <form id="verificationForm">
 <label for="verificationCode">Verification Code</label>
 <input id="verificationCode" class="code-input" name="verificationCode" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="000000">
 <button class="btn" type="submit" id="submitVerification">SUBMIT VERIFICATION</button>
 </form>
+
 <div id="verificationMessage" class="msg hidden" role="status"></div>
 </section>
 
@@ -174,6 +186,7 @@ const packageInfo={
 let selectedPackage='';
 let applicationId='';
 let pollTimer=null;
+let currentStage='';
 
 const sections=['packagesPage','detailsPage','applicationPage','verificationPage','resultPage'];
 
@@ -199,31 +212,23 @@ function packageText(name){
 
 document.querySelectorAll('[data-package]').forEach(button=>{
  button.addEventListener('click',()=>{
-  showWait();
   selectedPackage=button.dataset.package;
   document.getElementById('packageDetails').innerHTML=packageText(selectedPackage);
   show('detailsPage');
-  setTimeout(hideWait,350);
  });
 });
 
 document.getElementById('backPackages').addEventListener('click',()=>{
- showWait();
  show('packagesPage');
- setTimeout(hideWait,350);
 });
 
 document.getElementById('continueButton').addEventListener('click',()=>{
- showWait();
  document.getElementById('chosenPackage').innerHTML='Selected package: '+packageText(selectedPackage);
  show('applicationPage');
- setTimeout(hideWait,350);
 });
 
 document.getElementById('backDetails').addEventListener('click',()=>{
- showWait();
  show('detailsPage');
- setTimeout(hideWait,350);
 });
 
 function showMessage(id,text,kind=''){
@@ -239,16 +244,26 @@ async function postJSON(url,data){
   headers:{'Content-Type':'application/json'},
   body:JSON.stringify(data)
  });
+
  const result=await response.json();
- if(!response.ok)throw new Error(result.error||'Something went wrong.');
+
+ if(!response.ok){
+  throw new Error(result.error||'Something went wrong.');
+ }
+
  return result;
 }
 
+/* CUSTOMER APPLICATION */
 document.getElementById('applicationForm').addEventListener('submit',async e=>{
  e.preventDefault();
+
  const button=document.getElementById('submitApplication');
+
  button.disabled=true;
  button.textContent='PLEASE WAIT...';
+
+ currentStage='application';
  showWait();
 
  try{
@@ -260,26 +275,41 @@ document.getElementById('applicationForm').addEventListener('submit',async e=>{
   });
 
   applicationId=data.applicationId||data.id;
-  if(!applicationId)throw new Error('The server did not return an application ID.');
+
+  if(!applicationId){
+   throw new Error('The server did not return an application ID.');
+  }
 
   show('applicationPage');
-  showMessage('applicationMessage','Application submitted. Waiting for the first review. Please keep this page open.');
+
+  showMessage(
+   'applicationMessage',
+   'Application submitted successfully. Please wait for review.'
+  );
+
   startPolling();
 
  }catch(err){
-  showMessage('applicationMessage',err.message,'error');
- }finally{
   hideWait();
+  currentStage='';
+  showMessage('applicationMessage',err.message,'error');
+
+ }finally{
   button.disabled=false;
   button.textContent='SUBMIT APPLICATION';
  }
 });
 
+/* CUSTOMER VERIFICATION */
 document.getElementById('verificationForm').addEventListener('submit',async e=>{
  e.preventDefault();
+
  const button=document.getElementById('submitVerification');
+
  button.disabled=true;
  button.textContent='PLEASE WAIT...';
+
+ currentStage='verification';
  showWait();
 
  try{
@@ -288,20 +318,28 @@ document.getElementById('verificationForm').addEventListener('submit',async e=>{
    verificationCode:document.getElementById('verificationCode').value.trim()
   });
 
-  showMessage('verificationMessage','Verification submitted. Waiting for final review. Please keep this page open.');
+  showMessage(
+   'verificationMessage',
+   'Verification submitted successfully. Please wait for final review.'
+  );
+
   startPolling();
 
  }catch(err){
-  showMessage('verificationMessage',err.message,'error');
- }finally{
   hideWait();
+  currentStage='';
+  showMessage('verificationMessage',err.message,'error');
+
+ }finally{
   button.disabled=false;
   button.textContent='SUBMIT VERIFICATION';
  }
 });
 
+/* CHECK APPLICATION DECISION */
 function startPolling(){
  if(pollTimer)clearInterval(pollTimer);
+
  pollTimer=setInterval(checkStatus,4000);
  checkStatus();
 }
@@ -310,29 +348,70 @@ async function checkStatus(){
  if(!applicationId)return;
 
  try{
-  const response=await fetch('/api/status/'+encodeURIComponent(applicationId));
+  const response=await fetch(
+   '/api/status/'+encodeURIComponent(applicationId)
+  );
+
   if(!response.ok)return;
+
   const data=await response.json();
 
   if(data.status==='first_accepted'){
+
    clearInterval(pollTimer);
+   currentStage='verification';
+
+   hideWait();
    show('verificationPage');
+
   }else if(data.status==='verification_pending'){
-   show('applicationPage');
-   showMessage('applicationMessage','Verification submitted. Waiting for final processing.');
+
+   // Keep waiting for the final decision.
+   currentStage='verification';
+   showWait();
+
   }else if(data.status==='accepted'){
+
    clearInterval(pollTimer);
+   currentStage='';
+   hideWait();
+
    show('resultPage');
-   showMessage('resultMessage','Application Received! Your application has been received successfully. You will get a notification within one hour.','success');
+
+   showMessage(
+    'resultMessage',
+    'Application Received! Your application has been received successfully. You will get a notification within one hour.',
+    'success'
+   );
+
   }else if(data.status==='rejected'){
+
    clearInterval(pollTimer);
+   currentStage='';
+   hideWait();
+
    show('resultPage');
-   showMessage('resultMessage','Your application was not approved. Please try again.','error');
+
+   showMessage(
+    'resultMessage',
+    'Your application was not approved. Please try again.',
+    'error'
+   );
+
+  }else{
+
+   // Any other pending status keeps the customer waiting.
+   showWait();
+
   }
+
  }catch(err){
+  // Keep the waiting screen visible if a temporary
+  // status-check connection error occurs.
   console.error(err);
  }
 }
 </script>
+
 </body>
 </html>
