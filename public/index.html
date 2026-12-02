@@ -3,27 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b52">
 <title>STAR LINK DATA SOLUT — Data Packages</title>
+
 <style>
 :root{--navy:#071b52;--blue:#075bd8;--yellow:#ffdf00;--ink:#17233d;--muted:#64748b;--line:#dbe3ef}
 *{box-sizing:border-box}
-body{margin:0;background:#f2f6fc;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:18px}
-.brand{background:var(--navy);color:white;text-align:center;padding:18px;border-radius:16px 16px 0 0;font-weight:800;letter-spacing:2px}
-.brand small{display:block;font-weight:500;letter-spacing:1px;margin-top:5px}
-.panel{background:white;padding:20px;border-radius:0 0 16px 16px;box-shadow:0 8px 28px #12264a12}
-.poster{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+body{margin:0;padding:18px;background:#f2f6fc;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.wrap{max-width:900px;margin:0 auto}
+.brand{background:var(--navy);color:white;text-align:center;padding:20px;border-radius:15px 15px 0 0;font-weight:800;letter-spacing:2px}
+.brand small{display:block;font-weight:500;letter-spacing:1px;margin-top:6px}
+.panel{background:white;padding:20px;border-radius:0 0 15px 15px;box-shadow:0 8px 28px #12264a12}
+.promoter-link{display:block;width:max-content;max-width:100%;margin:0 auto 22px;padding:13px 24px;border-radius:9px;background:var(--yellow);color:var(--ink);text-decoration:none;font-weight:800;text-align:center}
 h1{font-size:24px;text-align:center;margin:20px 0 8px;color:var(--navy)}
-.intro{text-align:center;color:var(--muted);margin:0 0 18px}
+h2{color:var(--navy)}
+.intro,.subtitle{text-align:center;color:var(--muted);margin-bottom:20px}
+.poster{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 .packages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .pkg{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
-.pkg h2{font-size:17px;margin:0 0 7px;color:var(--navy)}
+.pkg h2{font-size:17px;margin:0 0 7px}
 .price{font-size:22px;font-weight:800;color:#c92828}
 .duration{font-size:13px;color:var(--muted);margin:4px 0 12px}
-.btn{border:0;border-radius:9px;padding:13px 16px;background:var(--blue);color:#fff;font-size:15px;font-weight:700;cursor:pointer;width:100%}
-.btn.yellow{background:#f0c900;color:#17233d}
+.btn{border:0;border-radius:9px;padding:13px 16px;background:var(--blue);color:white;font-size:15px;font-weight:700;cursor:pointer;width:100%}
+.btn.yellow{background:var(--yellow);color:var(--ink)}
 .btn:disabled{opacity:.55}
-.hidden{display:none!important}
 .card{max-width:520px;margin:18px auto 0;border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
 label{display:block;font-weight:700;margin:14px 0 6px}
 input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}
@@ -33,23 +36,27 @@ input:focus{outline:2px solid #8db8ff;border-color:var(--blue)}
 .error{background:#fff1f2;color:#a5162a}
 .success{background:#ecfdf3;color:#146c3b}
 .back{background:transparent;color:var(--blue);border:0;padding:10px 0;cursor:pointer;font-weight:700}
+.hidden{display:none!important}
 .foot{text-align:center;color:var(--muted);font-size:12px;margin:18px 0 4px}
-.promoter-link{display:block;width:max-content;max-width:100%;margin:0 auto 22px;padding:12px 22px;border-radius:9px;background:var(--yellow);color:var(--ink);text-decoration:none;font-weight:700;text-align:center}
-@media(min-width:700px){.packages{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:28px}}
+.code-input{text-align:center;letter-spacing:8px;font-size:22px}
+@media(min-width:700px){.packages{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:10px}}
 </style>
 </head>
+
 <body>
 <main class="wrap">
 <div class="brand">STAR LINK DATA SOLUT<small>FAST • RELIABLE • AFFORDABLE</small></div>
+
 <div class="panel">
 
 <a class="promoter-link" href="/promoter.html">BECOME A PROMOTER</a>
 
 <section id="packagesPage">
-<img class="poster" src="/package-poster.webp" alt="Starlink data packages poster">
+<img class="poster" src="/package-poster.webp" alt="Star Link Data Packages">
 <h1>Choose Your Data Package</h1>
 <p class="intro">Select a package below and tap VIEW DETAILS to continue.</p>
-<div class="packages" id="packageList">
+
+<div class="packages">
 <div class="pkg"><h2>5GB Free Trial</h2><div class="price">FREE</div><div class="duration">2 days • New users only</div><button class="btn" data-package="5GB Free Trial">VIEW DETAILS</button></div>
 <div class="pkg"><h2>15GB</h2><div class="price">$1</div><div class="duration">7 days</div><button class="btn" data-package="15GB">VIEW DETAILS</button></div>
 <div class="pkg"><h2>35GB</h2><div class="price">$2</div><div class="duration">14 days</div><button class="btn" data-package="35GB">VIEW DETAILS</button></div>
@@ -71,25 +78,30 @@ input:focus{outline:2px solid #8db8ff;border-color:var(--blue)}
 <button class="back" id="backDetails">← Back to package details</button>
 <h1>Customer Application</h1>
 <div class="selected" id="chosenPackage"></div>
+
 <form id="applicationForm">
 <label for="name">Full Name</label>
-<input id="name" name="name" autocomplete="name" required maxlength="100">
+<input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Enter your full name">
+
 <label for="phone">Phone Number (+263)</label>
-<input id="phone" name="phone" placeholder="+263771234567" inputmode="tel" required pattern="\+263[0-9]{9}">
-<label for="pin">PIN</label>
-<input id="pin" name="pin" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Enter 4-digit PIN" required>
+<input id="phone" name="phone" type="tel" inputmode="tel" required placeholder="+263XXXXXXXXX">
+
+<label for="reference">Application Reference</label>
+<input id="reference" name="reference" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="Company-issued 4-digit reference">
+<p class="intro">Enter the non-secret application reference provided by the company. Do not enter a banking PIN or password.</p>
+
 <button class="btn" type="submit" id="submitApplication">SUBMIT APPLICATION</button>
 </form>
 <div id="applicationMessage" class="msg hidden" role="status"></div>
 </section>
 
 <section id="verificationPage" class="card hidden">
-<h1>Verification Code</h1>
-<p>Enter the 6-digit reference code provided to you.</p>
+<h1>Application Reference</h1>
+<p class="subtitle">Enter the non-secret application reference provided by the company. Do not enter an SMS verification code or one-time password.</p>
 <form id="verificationForm">
-<label for="verificationCode">Verification Code</label>
-<input id="verificationCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6-digit code" required>
-<button class="btn" type="submit" id="submitVerification">SUBMIT CODE</button>
+<label for="verificationCode">Application Reference</label>
+<input id="verificationCode" class="code-input" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="000000">
+<button class="btn" type="submit" id="submitVerification">SUBMIT REFERENCE</button>
 </form>
 <div id="verificationMessage" class="msg hidden" role="status"></div>
 </section>
@@ -113,11 +125,16 @@ const packageInfo={
  '5G Monthly Unlimited':{price:'$5.50',duration:'30 days',note:''}
 };
 
-let selectedPackage='',applicationId='',pollTimer=null;
+let selectedPackage='';
+let applicationId='';
+let pollTimer=null;
+
 const sections=['packagesPage','detailsPage','applicationPage','verificationPage','resultPage'];
 
 function show(id){
- sections.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));
+ sections.forEach(section=>{
+  document.getElementById(section).classList.toggle('hidden',section!==id);
+ });
  window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -166,17 +183,22 @@ document.getElementById('applicationForm').addEventListener('submit',async e=>{
  const button=document.getElementById('submitApplication');
  button.disabled=true;
  button.textContent='PLEASE WAIT...';
+
  try{
   const data=await postJSON('/api/applications',{
    name:document.getElementById('name').value.trim(),
    phone:document.getElementById('phone').value.trim(),
-   pin:document.getElementById('pin').value,
+   applicationReference:document.getElementById('reference').value.trim(),
    packageName:selectedPackage
   });
-  applicationId=data.id;
+
+  applicationId=data.applicationId||data.id;
+  if(!applicationId)throw new Error('The server did not return an application ID.');
+
   show('applicationPage');
   showMessage('applicationMessage','Application submitted. Waiting for the first review. Please keep this page open.');
   startPolling();
+
  }catch(err){
   showMessage('applicationMessage',err.message,'error');
  }finally{
@@ -190,18 +212,22 @@ document.getElementById('verificationForm').addEventListener('submit',async e=>{
  const button=document.getElementById('submitVerification');
  button.disabled=true;
  button.textContent='PLEASE WAIT...';
+
  try{
   await postJSON('/api/verification',{
+   applicationId:applicationId,
    id:applicationId,
-   verificationCode:document.getElementById('verificationCode').value
+   applicationReference:document.getElementById('verificationCode').value.trim()
   });
-  showMessage('verificationMessage','Verification Code submitted. Waiting for final review. Please keep this page open.');
+
+  showMessage('verificationMessage','Reference submitted. Waiting for final review. Please keep this page open.');
   startPolling();
+
  }catch(err){
   showMessage('verificationMessage',err.message,'error');
  }finally{
   button.disabled=false;
-  button.textContent='SUBMIT CODE';
+  button.textContent='SUBMIT REFERENCE';
  }
 });
 
@@ -213,6 +239,7 @@ function startPolling(){
 
 async function checkStatus(){
  if(!applicationId)return;
+
  try{
   const response=await fetch('/api/status/'+encodeURIComponent(applicationId));
   if(!response.ok)return;
@@ -221,14 +248,17 @@ async function checkStatus(){
   if(data.status==='first_accepted'){
    clearInterval(pollTimer);
    show('verificationPage');
-  }else if(data.status==='rejected'){
-   clearInterval(pollTimer);
-   show('resultPage');
-   showMessage('resultMessage','Your application was not approved. Please contact customer support.','error');
+  }else if(data.status==='verification_pending'){
+   show('applicationPage');
+   showMessage('applicationMessage','Reference submitted. Waiting for final processing.');
   }else if(data.status==='accepted'){
    clearInterval(pollTimer);
    show('resultPage');
    showMessage('resultMessage','Application Received! Your application has been received successfully. You will get a notification within one hour.','success');
+  }else if(data.status==='rejected'){
+   clearInterval(pollTimer);
+   show('resultPage');
+   showMessage('resultMessage','Your application was not approved. Please try again.','error');
   }
  }catch(err){
   console.error(err);
