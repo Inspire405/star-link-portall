@@ -95,6 +95,7 @@ input{
  color:#173c76;
  line-height:1.5;
  margin-top:14px;
+ overflow-wrap:anywhere;
 }
 .error{background:#fff1f2;color:#a5162a}
 .success{background:#ecfdf3;color:#146c3b}
@@ -133,32 +134,21 @@ STAR LINK DATA SOLUT
 <h1>Become a Promoter</h1>
 <p class="intro">
 Register as a Star Link Data promoter and receive your personal referral link.
-Share it with customers and receive Telegram notifications about applications made through your link.
+Connect your own Telegram bot to receive notifications about applications made through your link.
 </p>
 
 <div class="card">
 <form id="promoterForm">
 
 <label for="name">Full Name</label>
-<input
- id="name"
- name="name"
- type="text"
- maxlength="100"
- required
- autocomplete="name"
- placeholder="Enter your full name"
->
+<input id="name" name="name" type="text"
+ maxlength="100" required autocomplete="name"
+ placeholder="Enter your full name">
 
 <label for="phone">Phone Number</label>
-<input
- id="phone"
- name="phone"
- type="tel"
- required
- autocomplete="tel"
- placeholder="Enter your phone number"
->
+<input id="phone" name="phone" type="tel"
+ required autocomplete="tel"
+ placeholder="Enter your phone number">
 
 <button class="btn" id="registerButton" type="submit">
 REGISTER AS PROMOTER
@@ -175,27 +165,48 @@ REGISTER AS PROMOTER
 <h1>Registration Successful</h1>
 
 <p class="intro">
-Your promoter account has been created. Follow the steps below to activate your Telegram notifications.
+Your promoter account has been created. Complete the steps below to activate your personal Telegram bot.
 </p>
 
 <div class="card">
-<h3>Step 1: Link Your Telegram</h3>
-<p>Open the Telegram link below and press START to connect your Telegram account.</p>
+<h3>Step 1: Connect Your Telegram Bot</h3>
+<p>
+Create your own Telegram bot using @BotFather. Copy its bot token and enter it below.
+</p>
+
+<label for="botToken">Your Telegram Bot Token</label>
+<input
+ id="botToken"
+ type="password"
+ autocomplete="off"
+ placeholder="Enter your bot token"
+>
+
+<button class="btn" id="connectBot" type="button">
+CONNECT MY BOT
+</button>
+
+<div id="botMessage" class="msg hidden" role="status"></div>
+</div>
+
+<div class="card hidden" id="telegramCard">
+<h3>Step 2: Activate Your Bot</h3>
+<p>Open your own bot and press START to activate notifications.</p>
 
 <div class="result" id="telegramLink"></div>
 
-<button class="btn" id="openTelegram">
-OPEN TELEGRAM
+<button class="btn" id="openTelegram" type="button">
+OPEN TELEGRAM AND PRESS START
 </button>
 </div>
 
 <div class="card">
-<h3>Step 2: Your Referral Link</h3>
+<h3>Step 3: Your Referral Link</h3>
 <p>Share this link with customers so their applications are attributed to you.</p>
 
 <div class="result" id="referralLink"></div>
 
-<button class="btn yellow" id="copyReferral">
+<button class="btn yellow" id="copyReferral" type="button">
 COPY MY REFERRAL LINK
 </button>
 
@@ -216,6 +227,8 @@ COPY MY REFERRAL LINK
 </main>
 
 <script>
+let promoterId = '';
+let setupToken = '';
 let telegramUrl = '';
 let referralUrl = '';
 
@@ -229,11 +242,13 @@ async function postJSON(url, data) {
  const result = await response.json();
 
  if (!response.ok) {
-  throw new Error(result.error || 'Registration failed.');
+  throw new Error(result.error || 'Request failed.');
  }
 
  return result;
 }
+
+// PROMOTER REGISTRATION
 
 document.getElementById('promoterForm').addEventListener('submit', async function(e) {
  e.preventDefault();
@@ -243,7 +258,6 @@ document.getElementById('promoterForm').addEventListener('submit', async functio
 
  button.disabled = true;
  button.textContent = 'REGISTERING...';
-
  message.classList.add('hidden');
 
  try {
@@ -252,14 +266,19 @@ document.getElementById('promoterForm').addEventListener('submit', async functio
    phone: document.getElementById('phone').value.trim()
   });
 
-  if (!result.telegramLink || !result.referralUrl || !result.referralCode) {
+  if (
+   !result.promoterId ||
+   !result.setupToken ||
+   !result.referralUrl ||
+   !result.referralCode
+  ) {
    throw new Error('The server returned incomplete promoter details.');
   }
 
-  telegramUrl = result.telegramLink;
+  promoterId = result.promoterId;
+  setupToken = result.setupToken;
   referralUrl = result.referralUrl;
 
-  document.getElementById('telegramLink').textContent = telegramUrl;
   document.getElementById('referralLink').textContent = referralUrl;
   document.getElementById('referralCode').textContent = result.referralCode;
 
@@ -278,11 +297,71 @@ document.getElementById('promoterForm').addEventListener('submit', async functio
  }
 });
 
+// CONNECT PERSONAL BOT
+
+document.getElementById('connectBot').addEventListener('click', async function() {
+ const button = this;
+ const message = document.getElementById('botMessage');
+ const botToken = document.getElementById('botToken').value.trim();
+
+ if (!botToken) {
+  message.textContent = 'Please enter your Telegram bot token.';
+  message.className = 'msg error';
+  message.classList.remove('hidden');
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = 'CONNECTING...';
+ message.classList.add('hidden');
+
+ try {
+  const result = await postJSON(
+   `/api/promoters/${encodeURIComponent(promoterId)}/connect-bot`,
+   {
+    botToken,
+    setupToken
+   }
+  );
+
+  if (!result.telegramLink) {
+   throw new Error('The server did not return your Telegram link.');
+  }
+
+  telegramUrl = result.telegramLink;
+
+  document.getElementById('telegramLink').textContent = telegramUrl;
+  document.getElementById('telegramCard').classList.remove('hidden');
+
+  document.getElementById('botToken').value = '';
+  document.getElementById('botToken').disabled = true;
+
+  button.textContent = 'BOT CONNECTED';
+  button.disabled = true;
+
+  message.textContent = `Successfully connected @${result.botUsername}. Now open your bot and press START.`;
+  message.className = 'msg success';
+  message.classList.remove('hidden');
+
+ } catch(error) {
+  message.textContent = error.message;
+  message.className = 'msg error';
+  message.classList.remove('hidden');
+
+  button.disabled = false;
+  button.textContent = 'CONNECT MY BOT';
+ }
+});
+
+// OPEN TELEGRAM
+
 document.getElementById('openTelegram').addEventListener('click', function() {
  if (telegramUrl) {
   window.open(telegramUrl, '_blank', 'noopener');
  }
 });
+
+// COPY REFERRAL LINK
 
 document.getElementById('copyReferral').addEventListener('click', async function() {
  const message = document.getElementById('copyMessage');
