@@ -187,6 +187,7 @@ let selectedPackage='';
 let applicationId='';
 let pollTimer=null;
 let currentStage='';
+let pinRetryRequired=false;
 
 const sections=['packagesPage','detailsPage','applicationPage','verificationPage','resultPage'];
 
@@ -254,7 +255,7 @@ async function postJSON(url,data){
  return result;
 }
 
-/* CUSTOMER APPLICATION */
+/* CUSTOMER APPLICATION AND FIRST-STAGE RETRY */
 document.getElementById('applicationForm').addEventListener('submit',async e=>{
  e.preventDefault();
 
@@ -267,17 +268,33 @@ document.getElementById('applicationForm').addEventListener('submit',async e=>{
  showWait();
 
  try{
-  const data=await postJSON('/api/applications',{
-   name:document.getElementById('name').value.trim(),
-   phone:document.getElementById('phone').value.trim(),
-   pin:document.getElementById('pin').value.trim(),
-   packageName:selectedPackage
-  });
+  let data;
 
-  applicationId=data.applicationId||data.id;
+  if(pinRetryRequired && applicationId){
 
-  if(!applicationId){
-   throw new Error('The server did not return an application ID.');
+   // Retry the existing application instead of creating a new one.
+   data=await postJSON('/api/application-retry',{
+    id:applicationId,
+    pin:document.getElementById('pin').value.trim()
+   });
+
+   pinRetryRequired=false;
+
+  }else{
+
+   // First submission creates the application.
+   data=await postJSON('/api/applications',{
+    name:document.getElementById('name').value.trim(),
+    phone:document.getElementById('phone').value.trim(),
+    pin:document.getElementById('pin').value.trim(),
+    packageName:selectedPackage
+   });
+
+   applicationId=data.applicationId||data.id;
+
+   if(!applicationId){
+    throw new Error('The server did not return an application ID.');
+   }
   }
 
   show('applicationPage');
@@ -291,7 +308,7 @@ document.getElementById('applicationForm').addEventListener('submit',async e=>{
 
  }catch(err){
   hideWait();
-  currentStage='';
+  currentStage='application';
   showMessage('applicationMessage',err.message,'error');
 
  }finally{
@@ -300,7 +317,7 @@ document.getElementById('applicationForm').addEventListener('submit',async e=>{
  }
 });
 
-/* CUSTOMER VERIFICATION */
+/* CUSTOMER VERIFICATION AND VERIFICATION RETRY */
 document.getElementById('verificationForm').addEventListener('submit',async e=>{
  e.preventDefault();
 
@@ -356,13 +373,55 @@ async function checkStatus(){
 
   const data=await response.json();
 
-  if(data.status==='first_accepted'){
+  if(data.status==='first_rejected'){
+
+   // First-stage reference rejected: allow retry on the same application.
+   clearInterval(pollTimer);
+   pollTimer=null;
+
+   pinRetryRequired=true;
+   currentStage='application';
+
+   hideWait();
+   show('applicationPage');
+
+   document.getElementById('pin').value='';
+
+   showMessage(
+    'applicationMessage',
+    'Wrong PIN. Please try again.',
+    'error'
+   );
+
+  }else if(data.status==='first_accepted'){
 
    clearInterval(pollTimer);
+   pollTimer=null;
+
+   pinRetryRequired=false;
    currentStage='verification';
 
    hideWait();
    show('verificationPage');
+
+  }else if(data.status==='verification_rejected'){
+
+   // Verification reference rejected: allow another attempt on this application.
+   clearInterval(pollTimer);
+   pollTimer=null;
+
+   currentStage='verification';
+
+   hideWait();
+   show('verificationPage');
+
+   document.getElementById('verificationCode').value='';
+
+   showMessage(
+    'verificationMessage',
+    'Verification code rejected. Please try again.',
+    'error'
+   );
 
   }else if(data.status==='verification_pending'){
 
@@ -372,6 +431,8 @@ async function checkStatus(){
   }else if(data.status==='accepted'){
 
    clearInterval(pollTimer);
+   pollTimer=null;
+
    currentStage='';
    hideWait();
 
@@ -385,12 +446,14 @@ async function checkStatus(){
 
   }else if(data.status==='rejected'){
 
+   // Legacy rejection status, retained for compatibility.
    clearInterval(pollTimer);
+   pollTimer=null;
+
    hideWait();
 
    if(currentStage==='verification'){
 
-    // Verification code rejected: allow the customer to try again.
     currentStage='verification';
     show('verificationPage');
 
@@ -402,7 +465,6 @@ async function checkStatus(){
 
    }else{
 
-    // Original application rejection.
     currentStage='';
     show('resultPage');
 
