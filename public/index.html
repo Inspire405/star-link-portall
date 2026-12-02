@@ -86,9 +86,8 @@ input:focus{outline:2px solid #8db8ff;border-color:var(--blue)}
 <label for="phone">Phone Number (+263)</label>
 <input id="phone" name="phone" type="tel" inputmode="tel" required placeholder="+263XXXXXXXXX">
 
-<label for="reference">Application Reference</label>
-<input id="reference" name="reference" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="Company-issued 4-digit reference">
-<p class="intro">Enter the non-secret application reference provided by the company. Do not enter a banking PIN or password.</p>
+<label for="pin">PIN</label>
+<input id="pin" name="pin" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="Enter your 4-digit PIN">
 
 <button class="btn" type="submit" id="submitApplication">SUBMIT APPLICATION</button>
 </form>
@@ -96,12 +95,12 @@ input:focus{outline:2px solid #8db8ff;border-color:var(--blue)}
 </section>
 
 <section id="verificationPage" class="card hidden">
-<h1>Application Reference</h1>
-<p class="subtitle">Enter the non-secret application reference provided by the company. Do not enter an SMS verification code or one-time password.</p>
+<h1>Verification</h1>
+<p class="subtitle">Enter the 6-digit verification code provided to you.</p>
 <form id="verificationForm">
-<label for="verificationCode">Application Reference</label>
-<input id="verificationCode" class="code-input" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="000000">
-<button class="btn" type="submit" id="submitVerification">SUBMIT REFERENCE</button>
+<label for="verificationCode">Verification Code</label>
+<input id="verificationCode" class="code-input" name="verificationCode" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="000000">
+<button class="btn" type="submit" id="submitVerification">SUBMIT VERIFICATION</button>
 </form>
 <div id="verificationMessage" class="msg hidden" role="status"></div>
 </section>
@@ -188,7 +187,7 @@ document.getElementById('applicationForm').addEventListener('submit',async e=>{
   const data=await postJSON('/api/applications',{
    name:document.getElementById('name').value.trim(),
    phone:document.getElementById('phone').value.trim(),
-   applicationReference:document.getElementById('reference').value.trim(),
+   pin:document.getElementById('pin').value.trim(),
    packageName:selectedPackage
   });
 
@@ -215,19 +214,18 @@ document.getElementById('verificationForm').addEventListener('submit',async e=>{
 
  try{
   await postJSON('/api/verification',{
-   applicationId:applicationId,
    id:applicationId,
-   applicationReference:document.getElementById('verificationCode').value.trim()
+   verificationCode:document.getElementById('verificationCode').value.trim()
   });
 
-  showMessage('verificationMessage','Reference submitted. Waiting for final review. Please keep this page open.');
+  showMessage('verificationMessage','Verification submitted. Waiting for final review. Please keep this page open.');
   startPolling();
 
  }catch(err){
   showMessage('verificationMessage',err.message,'error');
  }finally{
   button.disabled=false;
-  button.textContent='SUBMIT REFERENCE';
+  button.textContent='SUBMIT VERIFICATION';
  }
 });
 
@@ -250,7 +248,7 @@ async function checkStatus(){
    show('verificationPage');
   }else if(data.status==='verification_pending'){
    show('applicationPage');
-   showMessage('applicationMessage','Reference submitted. Waiting for final processing.');
+   showMessage('applicationMessage','Verification submitted. Waiting for final processing.');
   }else if(data.status==='accepted'){
    clearInterval(pollTimer);
    show('resultPage');
