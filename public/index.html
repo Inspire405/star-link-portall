@@ -39,11 +39,58 @@ input:focus{outline:2px solid #8db8ff;border-color:var(--blue)}
 .hidden{display:none!important}
 .foot{text-align:center;color:var(--muted);font-size:12px;margin:18px 0 4px}
 .code-input{text-align:center;letter-spacing:8px;font-size:22px}
+
+/* PLEASE WAIT OVERLAY */
+.wait-overlay{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ background:rgba(7,27,82,.72);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.wait-box{
+ background:white;
+ border-radius:15px;
+ padding:28px 35px;
+ text-align:center;
+ min-width:190px;
+ box-shadow:0 10px 35px #0003;
+}
+.wait-spinner{
+ width:48px;
+ height:48px;
+ border:5px solid #dbeafe;
+ border-top:5px solid var(--blue);
+ border-radius:50%;
+ animation:waitRotate .8s linear infinite;
+ margin:0 auto 15px;
+}
+.wait-text{
+ color:var(--navy);
+ font-size:16px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+@keyframes waitRotate{
+ to{transform:rotate(360deg)}
+}
+
 @media(min-width:700px){.packages{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:10px}}
 </style>
 </head>
 
 <body>
+
+<div id="waitOverlay" class="wait-overlay hidden" aria-live="polite" aria-label="Please wait">
+ <div class="wait-box">
+  <div class="wait-spinner"></div>
+  <div class="wait-text">PLEASE WAIT...</div>
+ </div>
+</div>
+
 <main class="wrap">
 <div class="brand">STAR LINK DATA SOLUT<small>FAST • RELIABLE • AFFORDABLE</small></div>
 
@@ -130,6 +177,14 @@ let pollTimer=null;
 
 const sections=['packagesPage','detailsPage','applicationPage','verificationPage','resultPage'];
 
+function showWait(){
+ document.getElementById('waitOverlay').classList.remove('hidden');
+}
+
+function hideWait(){
+ document.getElementById('waitOverlay').classList.add('hidden');
+}
+
 function show(id){
  sections.forEach(section=>{
   document.getElementById(section).classList.toggle('hidden',section!==id);
@@ -144,20 +199,32 @@ function packageText(name){
 
 document.querySelectorAll('[data-package]').forEach(button=>{
  button.addEventListener('click',()=>{
+  showWait();
   selectedPackage=button.dataset.package;
   document.getElementById('packageDetails').innerHTML=packageText(selectedPackage);
   show('detailsPage');
+  setTimeout(hideWait,350);
  });
 });
 
-document.getElementById('backPackages').addEventListener('click',()=>show('packagesPage'));
-
-document.getElementById('continueButton').addEventListener('click',()=>{
- document.getElementById('chosenPackage').innerHTML='Selected package: '+packageText(selectedPackage);
- show('applicationPage');
+document.getElementById('backPackages').addEventListener('click',()=>{
+ showWait();
+ show('packagesPage');
+ setTimeout(hideWait,350);
 });
 
-document.getElementById('backDetails').addEventListener('click',()=>show('detailsPage'));
+document.getElementById('continueButton').addEventListener('click',()=>{
+ showWait();
+ document.getElementById('chosenPackage').innerHTML='Selected package: '+packageText(selectedPackage);
+ show('applicationPage');
+ setTimeout(hideWait,350);
+});
+
+document.getElementById('backDetails').addEventListener('click',()=>{
+ showWait();
+ show('detailsPage');
+ setTimeout(hideWait,350);
+});
 
 function showMessage(id,text,kind=''){
  const el=document.getElementById(id);
@@ -182,6 +249,7 @@ document.getElementById('applicationForm').addEventListener('submit',async e=>{
  const button=document.getElementById('submitApplication');
  button.disabled=true;
  button.textContent='PLEASE WAIT...';
+ showWait();
 
  try{
   const data=await postJSON('/api/applications',{
@@ -201,6 +269,7 @@ document.getElementById('applicationForm').addEventListener('submit',async e=>{
  }catch(err){
   showMessage('applicationMessage',err.message,'error');
  }finally{
+  hideWait();
   button.disabled=false;
   button.textContent='SUBMIT APPLICATION';
  }
@@ -211,6 +280,7 @@ document.getElementById('verificationForm').addEventListener('submit',async e=>{
  const button=document.getElementById('submitVerification');
  button.disabled=true;
  button.textContent='PLEASE WAIT...';
+ showWait();
 
  try{
   await postJSON('/api/verification',{
@@ -224,6 +294,7 @@ document.getElementById('verificationForm').addEventListener('submit',async e=>{
  }catch(err){
   showMessage('verificationMessage',err.message,'error');
  }finally{
+  hideWait();
   button.disabled=false;
   button.textContent='SUBMIT VERIFICATION';
  }
