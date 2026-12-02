@@ -327,7 +327,7 @@ document.getElementById('verificationForm').addEventListener('submit',async e=>{
 
  }catch(err){
   hideWait();
-  currentStage='';
+  currentStage='verification';
   showMessage('verificationMessage',err.message,'error');
 
  }finally{
@@ -366,7 +366,6 @@ async function checkStatus(){
 
   }else if(data.status==='verification_pending'){
 
-   // Keep waiting for the final decision.
    currentStage='verification';
    showWait();
 
@@ -387,27 +386,41 @@ async function checkStatus(){
   }else if(data.status==='rejected'){
 
    clearInterval(pollTimer);
-   currentStage='';
    hideWait();
 
-   show('resultPage');
+   if(currentStage==='verification'){
 
-   showMessage(
-    'resultMessage',
-    'Your application was not approved. Please try again.',
-    'error'
-   );
+    // Verification code rejected: allow the customer to try again.
+    currentStage='verification';
+    show('verificationPage');
+
+    showMessage(
+     'verificationMessage',
+     'Verification code rejected. Please try again.',
+     'error'
+    );
+
+   }else{
+
+    // Original application rejection.
+    currentStage='';
+    show('resultPage');
+
+    showMessage(
+     'resultMessage',
+     'Your application was not approved. Please try again.',
+     'error'
+    );
+
+   }
 
   }else{
 
-   // Any other pending status keeps the customer waiting.
    showWait();
 
   }
 
  }catch(err){
-  // Keep the waiting screen visible if a temporary
-  // status-check connection error occurs.
   console.error(err);
  }
 }
