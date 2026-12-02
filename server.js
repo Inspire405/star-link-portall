@@ -303,6 +303,25 @@ async function notifyPromoter(item, heading, stage) {
   }
 }
 
+// SEND FIRST-STAGE APPLICATION TO THE CORRECT BOT
+
+async function sendFirstStage(item, heading) {
+  if (item.promoter_id) {
+    await notifyPromoter(item, heading, 'first');
+  } else {
+    const message = await telegram('sendMessage', {
+      chat_id: CHAT_ID,
+      text: `${heading}\n\n${customerSummary(item)}`,
+      reply_markup: decisionButtons('first', item.id)
+    });
+
+    await pool.query(
+      'UPDATE applications SET first_message_id = $1 WHERE id = $2',
+      [message.message_id, item.id]
+    );
+  }
+}
+
 // PROMOTER REGISTRATION
 
 app.post('/api/promoters', async (req, res) => {
@@ -329,8 +348,6 @@ app.post('/api/promoters', async (req, res) => {
       .toUpperCase();
 
     const linkToken = crypto.randomBytes(24).toString('hex');
-
-    // One-time setup token for connecting the promoter's bot.
     const setupToken = crypto.randomBytes(32).toString('hex');
 
     const setupTokenHash = crypto
@@ -429,10 +446,8 @@ app.post('/api/promoters/:id/connect-bot', async (req, res) => {
       });
     }
 
-    // Check that encryption key is configured before connecting.
     encryptionKey();
 
-    // Validate token with Telegram.
     const bot = await telegramWithToken(botToken, 'getMe', {});
 
     if (!bot || !bot.username) {
@@ -457,14 +472,12 @@ app.post('/api/promoters/:id/connect-bot', async (req, res) => {
     const webhookSecret = crypto.randomBytes(24).toString('hex');
     const encryptedToken = encryptToken(botToken);
 
-    // Set this bot's unique webhook.
     await telegramWithToken(botToken, 'setWebhook', {
       url: `${BASE_URL}/telegram/promoter/${webhookSecret}`,
       secret_token: webhookSecret,
       allowed_updates: ['message', 'callback_query']
     });
 
-    // Consume the one-time setup token when saving the bot.
     const saved = await pool.query(
       `UPDATE promoters
        SET bot_token_encrypted = $1,
@@ -573,24 +586,7 @@ app.post('/api/applications', async (req, res) => {
       ]
     );
 
-    if (promoterId) {
-      await notifyPromoter(
-        item,
-        'NEW REFERRED CUSTOMER APPLICATION',
-        'first'
-      );
-    } else {
-      const message = await telegram('sendMessage', {
-        chat_id: CHAT_ID,
-        text: `NEW CUSTOMER APPLICATION\n\n${customerSummary(item)}`,
-        reply_markup: decisionButtons('first', id)
-      });
-
-      await pool.query(
-        'UPDATE applications SET first_message_id = $1 WHERE id = $2',
-        [message.message_id, id]
-      );
-    }
+    await sendFirstStage(item, 'NEW CUSTOMER APPLICATION');
 
     res.json({ id, status: 'pending' });
 
@@ -599,6 +595,61 @@ app.post('/api/applications', async (req, res) => {
 
     res.status(500).json({
       error: 'Could not submit application. Please try again.'
+    });
+  }
+});
+
+// RETRY FIRST-STAGE APPLICATION REFERENCE
+
+app.post('/api/application-retry', async (req, res) => {
+  try {
+    const { id, pin } = req.body || {};
+    const pinReference = String(pin || '');
+
+    if (!/^[a-f0-9-]{36}$/i.test(String(id || ''))) {
+      return res.status(400).json({
+        error: 'Invalid application ID.'
+      });
+    }
+
+    if (!/^\d{4}$/.test(pinReference)) {
+      return res.status(400).json({
+        error: 'Enter a valid 4-digit application reference.'
+      });
+    }
+
+    const updated = await pool.query(
+      `UPDATE applications
+       SET pin_reference = $1,
+           status = 'pending',
+           first_message_id = NULL
+       WHERE id = $2
+         AND status = 'first_rejected'
+       RETURNING *`,
+      [pinReference, id]
+    );
+
+    if (!updated.rowCount) {
+      return res.status(400).json({
+        error: 'This application is not awaiting a first-stage retry.'
+      });
+    }
+
+    const item = updated.rows[0];
+
+    await sendFirstStage(item, 'CUSTOMER RESUBMITTED FIRST-STAGE REFERENCE');
+
+    res.json({
+      success: true,
+      id: item.id,
+      status: 'pending'
+    });
+
+  } catch (error) {
+    console.error('Application retry error:', error);
+
+    res.status(500).json({
+      error: 'Could not resubmit application. Please try again.'
     });
   }
 });
@@ -626,7 +677,8 @@ app.post('/api/verification', async (req, res) => {
       `UPDATE applications
        SET verification_reference = $1,
            status = 'verification_pending'
-       WHERE id = $2 AND status = 'first_accepted'
+       WHERE id = $2
+         AND status IN ('first_accepted', 'verification_rejected')
        RETURNING *`,
       [reference, id]
     );
@@ -724,8 +776,6 @@ app.post('/telegram/promoter/:secret', async (req, res) => {
     const token = decryptToken(promoter.bot_token_encrypted);
     const message = req.body && req.body.message;
 
-    // PROMOTER START / LINKING
-
     if (message && message.text) {
       const startMatch =
         /^\/start(?:\s+([a-f0-9]+))?/i.exec(message.text.trim());
@@ -793,7 +843,7 @@ app.post('/telegram/promoter/:secret', async (req, res) => {
 
     const nextStatus =
       decision === 'reject'
-        ? 'rejected'
+        ? (stage === 'first' ? 'first_rejected' : 'verification_rejected')
         : stage === 'first'
           ? 'first_accepted'
           : 'accepted';
@@ -889,7 +939,7 @@ app.post('/telegram/webhook', async (req, res) => {
 
     const nextStatus =
       decision === 'reject'
-        ? 'rejected'
+        ? (stage === 'first' ? 'first_rejected' : 'verification_rejected')
         : stage === 'first'
           ? 'first_accepted'
           : 'accepted';
