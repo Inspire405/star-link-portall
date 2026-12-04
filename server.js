@@ -28,39 +28,23 @@ let state = {
 };
 
 function loadState() {
+  state = { invites: {}, promoters: {} };
+
   if (process.env.INVITE_CODES) {
     process.env.INVITE_CODES.split(",")
       .map((c) => c.trim().toLowerCase())
       .filter(Boolean)
       .forEach((code) => {
-        if (!state.invites[code]) {
-          state.invites[code] = {
-            createdAt: Date.now(),
-            used: false,
-            usedAt: null,
-            claimedByPromoterId: null,
-          };
-        }
+        state.invites[code] = {
+          createdAt: Date.now(),
+          used: false,
+          usedAt: null,
+          claimedByPromoterId: null,
+        };
       });
   }
 
-  if (process.env.PROMOTERS) {
-    try {
-      const envPromoters = JSON.parse(process.env.PROMOTERS);
-      for (const [k, v] of Object.entries(envPromoters)) {
-        if (v && v.botToken && v.chatId) {
-          state.promoters[k.trim().toLowerCase()] = {
-            botToken: String(v.botToken).trim(),
-            chatId: String(v.chatId).trim(),
-            inviteCode: v.inviteCode || null,
-          };
-        }
-      }
-    } catch (err) {
-      console.error("Failed to parse PROMOTERS env:", err.message);
-    }
-  }
-
+  // 1. Load file state first (if present)
   try {
     if (fs.existsSync(DATA_FILE)) {
       const saved = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
@@ -70,6 +54,27 @@ function loadState() {
   } catch (err) {
     console.error("Failed to read data.json:", err.message);
   }
+
+  // 2. Env PROMOTERS always takes priority so Render restarts keep configured promoters
+  if (process.env.PROMOTERS) {
+    try {
+      const envPromoters = JSON.parse(process.env.PROMOTERS);
+      for (const [k, v] of Object.entries(envPromoters)) {
+        if (v && v.botToken && v.chatId) {
+          const cleanKey = sanitizeKey(k);
+          if (cleanKey) {
+            state.promoters[cleanKey] = {
+              botToken: String(v.botToken).trim(),
+              chatId: String(v.chatId).trim(),
+              inviteCode: v.inviteCode || null,
+            };
+          }
+        }
+      }
+    } catch (err) {
+      console.error("Failed to parse PROMOTERS env:", err.message);
+    }
+  }
 }
 
 function saveState() {
@@ -78,6 +83,13 @@ function saveState() {
   } catch (err) {
     console.error("Failed to write data.json:", err.message);
   }
+}
+
+function sanitizeKey(raw = "") {
+  return String(raw)
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]/g, "");
 }
 
 loadState();
@@ -92,13 +104,6 @@ function escapeHtml(str = "") {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
-}
-
-function sanitizeKey(raw = "") {
-  return String(raw)
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9_-]/g, "");
 }
 
 // Strict isolation: promoter submissions ONLY route to that promoter's bot & chat.
@@ -132,6 +137,7 @@ function getBotConfig(promoterId) {
     botToken: DEFAULT_BOT_TOKEN,
     chatIds: DEFAULT_CHAT_IDS,
     isolated: false,
+    missing: !DEFAULT_BOT_TOKEN || DEFAULT_CHAT_IDS.length === 0,
   };
 }
 
@@ -302,6 +308,7 @@ app.post("/api/register-promoter", async (req, res) => {
   state.invites[cleanInvite].claimedByPromoterId = key;
 
   saveState();
+  console.log("PROMOTERS_ENV_BACKUP=", JSON.stringify(state.promoters));
   await registerWebhookForPromoter(key, cleanToken);
 
   const chatIds = cleanChatId
@@ -354,7 +361,10 @@ app.post("/api/submit", async (req, res) => {
   if (botConfig.missing || !botConfig.botToken || botConfig.chatIds.length === 0) {
     return res.status(400).json({
       ok: false,
-      error: "Promoter bot is not configured or expired after restart.",
+      error:
+        botConfig.promoterId === "default"
+          ? "Default bot is not configured (set BOT_TOKEN and CHAT_ID in Render)."
+          : `Promoter "${botConfig.promoterId}" bot is not configured or expired after restart.`,
     });
   }
 
