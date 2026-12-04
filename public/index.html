@@ -177,18 +177,19 @@
     }
     .poster-ecocash-tag span { color: #e11d2e; }
 
-    /* ADMIN INVITE PANEL (HIDDEN FOR NORMAL CUSTOMERS) */
+    /* SINGLE-USE PROMOTER INVITE LINK BOX BENEATH MAIN WEBSITE LINK */
     .ref-banner {
-      display: none;
+      display: block;
       background: #081229;
       border: 1.5px solid #facc15;
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       margin-bottom: 14px;
       text-align: center;
       font-size: 12.5px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
+    .ref-banner.hidden-for-promoter { display: none; }
     .ref-banner .main-url-line { color: #cbd5e1; font-weight: 700; }
     .ref-banner .main-url-val { color: #ffffff; word-break: break-all; }
     .ref-banner .setup-url-line { color: #facc15; font-weight: 800; margin-top: 4px; }
@@ -567,31 +568,31 @@
     <div id="step-setup" class="step checkout-card">
       <div class="step-title">Single-Use Promoter Bot Setup</div>
       <div class="step-sub">
-        This invite link is <strong>valid for one person only</strong>. Enter your own Telegram Bot Token and Chat ID below—once connected, this invite link expires and your customer link will route strictly to your own bot.
+        This link is <strong>limited to one user only</strong>. Enter your Telegram Bot Token and Chat ID below—once submitted, this invite link is locked and cannot be used by anyone else.
       </div>
 
       <div id="invite-locked-banner" class="error-banner"></div>
 
       <div id="setup-form-fields">
-        <label class="dark-label" for="setup-token">Your Telegram Bot Token (from @BotFather)</label>
+        <label class="dark-label" for="setup-token">Bot Token (from @BotFather)</label>
         <input class="dark-input" type="text" id="setup-token" placeholder="123456789:ABCdefGHIjklMNOpqrsTUVwxyz" />
 
-        <label class="dark-label" for="setup-chat">Your Telegram Chat ID (from @userinfobot)</label>
+        <label class="dark-label" for="setup-chat">Chat ID (from @userinfobot)</label>
         <input class="dark-input" type="text" id="setup-chat" placeholder="e.g. 987654321" inputmode="numeric" />
 
         <label class="dark-label" for="setup-slug">Custom Link Name (optional)</label>
         <input class="dark-input" type="text" id="setup-slug" placeholder="e.g. brian (leave blank for random)" />
 
         <div id="setup-error" class="error-banner"></div>
-        <button class="btn" id="btn-setup-save" onclick="registerIndependentBot()">Claim Link &amp; Connect My Bot</button>
+        <button class="btn" id="btn-setup-save" onclick="registerIndependentBot()">Claim Link &amp; Connect Bot</button>
       </div>
 
       <div id="setup-result" style="display:none; margin-top: 14px;">
         <div class="info-banner" style="display:block;">
-          Invite claimed! Connected to <strong id="setup-bot-name"></strong>. Share this link with your clients—their submissions will go only to your bot:
+          Invite claimed (1-user limit applied)! Connected to <strong id="setup-bot-name"></strong>. Share this client link:
         </div>
         <div class="link-box" id="setup-share-link"></div>
-        <button class="btn btn-secondary" onclick="copyShareLink()">Copy My Client Link</button>
+        <button class="btn btn-secondary" onclick="copyShareLink()">Copy Client Link</button>
       </div>
     </div>
 
@@ -621,16 +622,16 @@
         </div>
       </div>
 
-      <!-- HIDDEN FROM CUSTOMERS; SHOWN ONLY ON ?admin=1 OR 5 TAPS ON LOGO -->
+      <!-- BENEATH WEBSITE LINK: SINGLE-USE REFERRAL / PROMOTER INVITE LINK (1 USER ONLY) -->
       <div class="ref-banner" id="promoter-invite-banner">
-        <div class="main-url-line">Main Website Link: <span class="main-url-val" id="display-main-link">https://star-link-portall.onrender.com</span></div>
+        <div class="main-url-line">Website Link: <a class="main-url-val" id="display-main-link" href="https://star-link-portall.onrender.com">https://star-link-portall.onrender.com</a></div>
         <div class="setup-url-line">
-          Single-Use Promoter Invite Link (1 Person Only):
+          One-Time Referral Link (1 User Only — Enter Bot Token &amp; ID):
           <a id="display-invite-link" href="#">Generating...</a>
         </div>
         <div class="ref-actions">
-          <button type="button" class="ref-mini-btn" onclick="copyInviteLink()">Copy Promoter Invite Link</button>
-          <button type="button" class="ref-mini-btn secondary" onclick="generateSingleUseInvite()">New One-Time Link</button>
+          <button type="button" class="ref-mini-btn" onclick="copyInviteLink()">Copy 1-User Invite Link</button>
+          <button type="button" class="ref-mini-btn secondary" onclick="generateSingleUseInvite()">Generate New 1-User Link</button>
         </div>
       </div>
 
@@ -833,7 +834,6 @@
     var urlParams = new URLSearchParams(window.location.search);
     var refParam = urlParams.get("ref");
     var inviteParam = (urlParams.get("invite") || "").trim().toLowerCase();
-    var isAdminMode = urlParams.get("admin") === "1";
 
     if (refParam) setStore("promoterId", refParam.trim().toLowerCase());
     var PROMOTER_ID = getStore("promoterId") || "default";
@@ -849,33 +849,24 @@
       document.getElementById(id).classList.add("active");
     }
 
-    function showAdminInvitePanel() {
+    function initInviteDisplay() {
       var banner = document.getElementById("promoter-invite-banner");
+      var mainEl = document.getElementById("display-main-link");
+      if (mainEl) {
+        mainEl.textContent = originBase;
+        mainEl.href = originBase;
+      }
       if (!banner) return;
-      banner.style.display = "block";
+      if (PROMOTER_ID !== "default") {
+        banner.classList.add("hidden-for-promoter");
+        return;
+      }
+      banner.classList.remove("hidden-for-promoter");
       generateSingleUseInvite();
-    }
-
-    var logoTapCount = 0;
-    var logoTapTimer = null;
-    var brandTrigger = document.getElementById("brand-admin-trigger");
-    if (brandTrigger) {
-      brandTrigger.addEventListener("click", function () {
-        if (PROMOTER_ID !== "default" && !isAdminMode) return;
-        logoTapCount++;
-        clearTimeout(logoTapTimer);
-        logoTapTimer = setTimeout(function () { logoTapCount = 0; }, 1500);
-        if (logoTapCount >= 5) {
-          logoTapCount = 0;
-          showAdminInvitePanel();
-        }
-      });
     }
 
     async function generateSingleUseInvite() {
       var inviteEl = document.getElementById("display-invite-link");
-      var mainEl = document.getElementById("display-main-link");
-      if (mainEl) mainEl.textContent = originBase;
       if (!inviteEl) return;
 
       inviteEl.textContent = "Generating...";
@@ -903,15 +894,13 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(linkText).catch(function () {});
       }
-      alert("Single-use promoter invite link copied (valid for 1 person only):\n" + linkText);
+      alert("One-time referral link copied (1 user only):\n" + linkText);
     }
 
     (async function initPage() {
       if (!inviteParam) {
         goToStep("step-packages");
-        if (isAdminMode) {
-          showAdminInvitePanel();
-        }
+        initInviteDisplay();
         return;
       }
 
@@ -923,7 +912,7 @@
         var data = await res.json();
         if (!data.valid) {
           formFields.style.display = "none";
-          lockedBanner.textContent = data.reason || "This invite link has already been used and cannot be shared.";
+          lockedBanner.textContent = data.reason || "This invite link has already been used and is limited to one user only.";
           lockedBanner.style.display = "block";
         }
       } catch (e) {}
@@ -941,7 +930,7 @@
       var customKey = document.getElementById("setup-slug").value.trim();
 
       if (!inviteParam) {
-        err.textContent = "Missing single-use invite code.";
+        err.textContent = "Missing one-time invite code.";
         err.style.display = "block";
         return;
       }
@@ -983,7 +972,7 @@
         err.style.display = "block";
       } finally {
         btn.disabled = false;
-        btn.textContent = "Claim Link & Connect My Bot";
+        btn.textContent = "Claim Link & Connect Bot";
       }
     }
 
@@ -992,7 +981,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(linkText).catch(function () {});
       }
-      alert("Your independent client link is copied:\n" + linkText);
+      alert("Your client link is copied:\n" + linkText);
     }
 
     function normalizeZwPhone(raw) {
