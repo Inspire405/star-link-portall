@@ -6,8 +6,18 @@ const crypto = require("crypto");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const DEFAULT_BOT_TOKEN = (process.env.BOT_TOKEN || "").trim();
-const DEFAULT_CHAT_IDS = (process.env.CHAT_ID || "")
+const DEFAULT_BOT_TOKEN = (
+  process.env.TELEGRAM_BOT_TOKEN ||
+  process.env.BOT_TOKEN ||
+  ""
+).trim();
+
+const DEFAULT_CHAT_IDS = (
+  process.env.TELEGRAM_CHAT_ID ||
+  process.env.CHAT_ID ||
+  process.env.ADMIN_TELEGRAM_USER_ID ||
+  ""
+)
   .split(",")
   .map((id) => id.trim())
   .filter(Boolean);
@@ -363,7 +373,7 @@ app.post("/api/submit", async (req, res) => {
       ok: false,
       error:
         botConfig.promoterId === "default"
-          ? "Default bot is not configured (set BOT_TOKEN and CHAT_ID in Render)."
+          ? "Default bot is not configured (set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Render)."
           : `Promoter "${botConfig.promoterId}" bot is not configured or expired after restart.`,
     });
   }
