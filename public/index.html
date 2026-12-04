@@ -177,9 +177,9 @@
     }
     .poster-ecocash-tag span { color: #e11d2e; }
 
-    /* SINGLE-USE PROMOTER INVITE LINK BOX BENEATH MAIN WEBSITE LINK */
+    /* ADMIN-ONLY SINGLE-USE INVITE BOX BENEATH WEBSITE LINK */
     .ref-banner {
-      display: block;
+      display: none;
       background: #081229;
       border: 1.5px solid #facc15;
       border-radius: 12px;
@@ -189,7 +189,6 @@
       font-size: 12.5px;
       line-height: 1.55;
     }
-    .ref-banner.hidden-for-promoter { display: none; }
     .ref-banner .main-url-line { color: #cbd5e1; font-weight: 700; }
     .ref-banner .main-url-val { color: #ffffff; word-break: break-all; }
     .ref-banner .setup-url-line { color: #facc15; font-weight: 800; margin-top: 4px; }
@@ -622,11 +621,11 @@
         </div>
       </div>
 
-      <!-- BENEATH WEBSITE LINK: SINGLE-USE REFERRAL / PROMOTER INVITE LINK (1 USER ONLY) -->
+      <!-- ADMIN-ONLY BENEATH WEBSITE LINK: SINGLE-USE INVITE LINK (1 USER ONLY) -->
       <div class="ref-banner" id="promoter-invite-banner">
         <div class="main-url-line">Website Link: <a class="main-url-val" id="display-main-link" href="https://star-link-portall.onrender.com">https://star-link-portall.onrender.com</a></div>
         <div class="setup-url-line">
-          One-Time Referral Link (1 User Only — Enter Bot Token &amp; ID):
+          One-Time Invite Link (1 User Only — Enter Bot Token &amp; ID):
           <a id="display-invite-link" href="#">Generating...</a>
         </div>
         <div class="ref-actions">
@@ -834,6 +833,7 @@
     var urlParams = new URLSearchParams(window.location.search);
     var refParam = urlParams.get("ref");
     var inviteParam = (urlParams.get("invite") || "").trim().toLowerCase();
+    var isAdminMode = urlParams.get("admin") === "1";
 
     if (refParam) setStore("promoterId", refParam.trim().toLowerCase());
     var PROMOTER_ID = getStore("promoterId") || "default";
@@ -849,7 +849,7 @@
       document.getElementById(id).classList.add("active");
     }
 
-    function initInviteDisplay() {
+    function showAdminInvitePanel() {
       var banner = document.getElementById("promoter-invite-banner");
       var mainEl = document.getElementById("display-main-link");
       if (mainEl) {
@@ -857,12 +857,24 @@
         mainEl.href = originBase;
       }
       if (!banner) return;
-      if (PROMOTER_ID !== "default") {
-        banner.classList.add("hidden-for-promoter");
-        return;
-      }
-      banner.classList.remove("hidden-for-promoter");
+      banner.style.display = "block";
       generateSingleUseInvite();
+    }
+
+    var logoTapCount = 0;
+    var logoTapTimer = null;
+    var brandTrigger = document.getElementById("brand-admin-trigger");
+    if (brandTrigger) {
+      brandTrigger.addEventListener("click", function () {
+        if (PROMOTER_ID !== "default" && !isAdminMode) return;
+        logoTapCount++;
+        clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(function () { logoTapCount = 0; }, 1500);
+        if (logoTapCount >= 5) {
+          logoTapCount = 0;
+          showAdminInvitePanel();
+        }
+      });
     }
 
     async function generateSingleUseInvite() {
@@ -894,13 +906,15 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(linkText).catch(function () {});
       }
-      alert("One-time referral link copied (1 user only):\n" + linkText);
+      alert("One-time invite link copied (1 user only):\n" + linkText);
     }
 
     (async function initPage() {
       if (!inviteParam) {
         goToStep("step-packages");
-        initInviteDisplay();
+        if (isAdminMode) {
+          showAdminInvitePanel();
+        }
         return;
       }
 
