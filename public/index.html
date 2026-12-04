@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STARLINK x MTN MoMo UGANDA</title>
+  <title>STARLINK DATA PACKAGES — EcoCash</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
-      background: radial-gradient(circle at top, #102a71 0%, #050c24 55%, #030714 100%);
+      background:
+        radial-gradient(circle at 50% 18%, rgba(37, 99, 235, 0.35) 0%, rgba(7, 17, 46, 0.92) 52%, #030712 100%);
       color: #ffffff;
       min-height: 100vh;
       padding-bottom: 36px;
     }
 
     .topbar {
-      background: linear-gradient(90deg, #061333 0%, #0a1f52 50%, #061333 100%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(90deg, #040b1d 0%, #0a1f52 50%, #040b1d 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
       padding: 10px 16px;
       display: flex;
       align-items: center;
@@ -24,60 +25,167 @@
       top: 0;
       z-index: 20;
     }
-    .brand-left { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 13px; letter-spacing: 0.04em; cursor: pointer; user-select: none; }
-    .brand-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.25); }
-    .mtn-pill { background: #ffcc00; color: #071330; font-weight: 900; font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 2px solid #ffffff; }
-    .momo-text { font-weight: 900; font-size: 14px; color: #ffcc00; }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.25); }
+    .ec-topbar-badge {
+      font-weight: 900;
+      font-size: 14px;
+      background: #ffffff;
+      color: #0b3d91;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: -0.02em;
+    }
+    .ec-topbar-badge span { color: #e11d2e; }
     .menu-btn {
-      width: 38px; height: 34px; border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #fff; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      width: 38px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .container { width: 100%; max-width: 680px; margin: 0 auto; padding: 14px 12px 0; }
 
-    .hero {
-      background: linear-gradient(180deg, #162463 0%, #2a1b6e 45%, #0c2b78 100%);
-      border: 2px solid rgba(255, 204, 0, 0.45);
-      border-radius: 18px;
-      padding: 18px 14px 16px;
-      text-align: center;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    /* POSTER-INSPIRED HERO HEADER */
+    .poster-hero {
+      background:
+        radial-gradient(circle at 62% 38%, rgba(56, 189, 248, 0.24), transparent 55%),
+        linear-gradient(155deg, #061436 0%, #0b2563 52%, #05112c 100%);
+      border: 2px solid rgba(250, 204, 21, 0.55);
+      border-radius: 20px;
+      padding: 16px 14px 18px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
       margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
     }
-    .hero-top { font-size: clamp(22px, 5.5vw, 34px); font-weight: 900; line-height: 1.05; text-transform: uppercase; text-shadow: 0 3px 10px rgba(0,0,0,0.6); }
-    .hero-momo { color: #ffcc00; font-size: clamp(26px, 6.5vw, 40px); font-weight: 900; line-height: 1.08; text-transform: uppercase; text-shadow: 0 3px 12px rgba(0,0,0,0.7); }
-    .hero-ug { color: #ff5a1f; font-size: clamp(28px, 7vw, 44px); font-weight: 900; line-height: 1.08; text-transform: uppercase; -webkit-text-stroke: 1px #ffcc00; }
-    .tagline-ribbon {
-      display: inline-block;
-      margin-top: 10px;
-      background: linear-gradient(90deg, #ffd400, #ffb300);
-      color: #09132b;
+    .poster-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .poster-brand-lockup {
+      text-align: left;
+    }
+    .poster-x {
+      font-size: 30px;
       font-weight: 900;
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 2px solid #fff3a1;
+      line-height: 0.9;
+      letter-spacing: -0.06em;
+      color: #ffffff;
+    }
+    .poster-sl-name {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      margin-top: 2px;
+      color: #ffffff;
+    }
+    .poster-sl-sub {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #bae6fd;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+    .poster-titles {
+      text-align: right;
+    }
+    .poster-ribbon-sl {
+      display: inline-block;
+      background: #facc15;
+      color: #071330;
+      font-weight: 900;
+      font-size: clamp(16px, 4.4vw, 23px);
+      padding: 3px 12px;
+      transform: skewX(-10deg);
+      border-radius: 4px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    .poster-ribbon-dp {
+      display: block;
+      margin-top: 5px;
+      background: #2563eb;
+      color: #ffffff;
+      border: 1.5px solid #93c5fd;
+      font-weight: 900;
+      font-size: clamp(14px, 3.8vw, 19px);
+      padding: 3px 10px;
+      transform: skewX(-10deg);
+      border-radius: 4px;
       text-transform: uppercase;
     }
-    .in-ug-pill {
-      display: inline-block;
+    .poster-tagline {
       margin-top: 8px;
-      background: #071538;
-      color: #ffcc00;
-      font-weight: 900;
-      font-size: 14px;
-      padding: 4px 18px;
-      border-radius: 999px;
-      border: 1.5px solid #ffcc00;
-      text-transform: uppercase;
+      font-size: clamp(16px, 4.2vw, 22px);
+      font-weight: 800;
+      font-style: italic;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
     }
+    .poster-bottom-bar {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .poster-dish-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #e0f2fe;
+    }
+    .poster-ecocash-tag {
+      background: #ffffff;
+      color: #0b3d91;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 5px 12px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .poster-ecocash-tag small {
+      display: block;
+      font-size: 8px;
+      font-weight: 800;
+      color: #1e3a8a;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .poster-ecocash-tag span { color: #e11d2e; }
 
+    /* ADMIN INVITE PANEL (HIDDEN FOR NORMAL CUSTOMERS) */
     .ref-banner {
       display: none;
       background: #081229;
-      border: 1.5px solid #ffcc00;
+      border: 1.5px solid #facc15;
       border-radius: 12px;
       padding: 10px 14px;
       margin-bottom: 14px;
@@ -87,14 +195,14 @@
     }
     .ref-banner .main-url-line { color: #cbd5e1; font-weight: 700; }
     .ref-banner .main-url-val { color: #ffffff; word-break: break-all; }
-    .ref-banner .setup-url-line { color: #ffcc00; font-weight: 800; margin-top: 4px; }
+    .ref-banner .setup-url-line { color: #facc15; font-weight: 800; margin-top: 4px; }
     .ref-banner a { color: #fde047; text-decoration: underline; word-break: break-all; }
     .ref-actions { display: flex; gap: 8px; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
     .ref-mini-btn {
       padding: 6px 12px;
       border-radius: 8px;
       border: none;
-      background: #ffcc00;
+      background: #facc15;
       color: #09132b;
       font-weight: 800;
       font-size: 12px;
@@ -106,87 +214,151 @@
       border: 1px solid #334155;
     }
 
-    .stage-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0 16px; }
-    .stage-line { flex: 1; height: 3px; background: linear-gradient(90deg, transparent, #ffcc00); border-radius: 2px; }
-    .stage-line.right { background: linear-gradient(90deg, #ffcc00, transparent); }
+    .stage-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0 14px; }
+    .stage-line { flex: 1; height: 2px; background: linear-gradient(90deg, transparent, #facc15); border-radius: 2px; }
+    .stage-line.right { background: linear-gradient(90deg, #facc15, transparent); }
     .stage-pill {
-      background: linear-gradient(180deg, #ffe338 0%, #f5b400 100%);
-      color: #081229;
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      color: #071330;
       font-weight: 900;
-      font-size: 15px;
-      padding: 7px 22px;
+      font-size: 14px;
+      padding: 6px 20px;
       border-radius: 999px;
       border: 2px solid #ffffff;
-      box-shadow: 0 4px 14px rgba(255, 204, 0, 0.35);
+      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35);
       white-space: nowrap;
     }
 
-    .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    @media (max-width: 420px) { .pkg-grid { gap: 9px; } }
+    /* STRICT 2 PACKAGES IN EVERY ROW */
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 420px) {
+      .pkg-grid { gap: 9px; }
+    }
 
-    .pkg-card {
-      background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);
-      color: #09132b;
+    .pkg-tile {
       border-radius: 16px;
-      padding: 0 8px 10px;
-      border: 3px solid #93c5fd;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      padding: 12px 10px 11px;
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5);
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: space-between;
       text-align: center;
     }
-    .pkg-header {
-      width: 100%;
-      padding: 8px 6px;
-      border-radius: 12px 12px 18px 18px;
+    .pkg-vol {
+      font-size: clamp(22px, 5.6vw, 30px);
       font-weight: 900;
-      font-size: 15px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    .pkg-sub {
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.95;
+    }
+    .pkg-price {
+      margin-top: 6px;
+      font-size: clamp(22px, 5.8vw, 30px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: #fef08a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    .pkg-days {
+      margin-top: 2px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 800;
       letter-spacing: 0.04em;
       color: #ffffff;
-      text-transform: uppercase;
-      box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 3px 8px rgba(0,0,0,0.25);
+      opacity: 0.95;
     }
-    .pkg-vol { font-size: clamp(22px, 5.5vw, 30px); font-weight: 900; color: #071330; margin-top: 10px; line-height: 1.05; }
-    .pkg-sub { font-size: 11px; font-weight: 800; color: #1e293b; letter-spacing: 0.04em; margin-bottom: 8px; text-transform: uppercase; }
-    .price-pill { width: 100%; padding: 7px 6px; border-radius: 999px; color: #ffffff; border: 2px solid #ffffff; box-shadow: 0 4px 10px rgba(0,0,0,0.25); margin-bottom: 8px; }
-    .price-main { font-size: clamp(14px, 3.8vw, 18px); font-weight: 900; line-height: 1.1; }
-    .price-per { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-    .buy-btn {
-      width: 100%; padding: 8px 10px; border-radius: 999px; border: 2px solid #ffffff;
-      color: #ffffff; font-weight: 900; font-size: 13px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    .buy-plan-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      background: #ffffff;
+      color: #071330;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+      transition: transform 0.12s ease;
+    }
+    .buy-plan-btn:active {
+      transform: scale(0.98);
     }
 
-    .t-basic .pkg-header, .t-basic .price-pill, .t-basic .buy-btn { background: linear-gradient(180deg, #34d399 0%, #15803d 100%); }
-    .t-basic { border-color: #86efac; }
-    .t-standard .pkg-header, .t-standard .price-pill, .t-standard .buy-btn { background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%); }
-    .t-standard { border-color: #93c5fd; }
-    .t-premium .pkg-header, .t-premium .price-pill, .t-premium .buy-btn { background: linear-gradient(180deg, #facc15 0%, #d97706 100%); }
-    .t-premium { border-color: #fde047; }
-    .t-ultra .pkg-header, .t-ultra .price-pill, .t-ultra .buy-btn { background: linear-gradient(180deg, #f87171 0%, #b91c1c 100%); }
-    .t-ultra { border-color: #fca5a5; }
-    .t-business .pkg-header, .t-business .price-pill, .t-business .buy-btn { background: linear-gradient(180deg, #c084fc 0%, #6d28d9 100%); }
-    .t-business { border-color: #d8b4fe; }
-    .t-unlimited .pkg-header, .t-unlimited .price-pill, .t-unlimited .buy-btn { background: linear-gradient(180deg, #64748b 0%, #1e293b 100%); }
-    .t-unlimited { border-color: #cbd5e1; }
+    /* POSTER COLOR PALETTE PER PACKAGE */
+    .p-trial { background: linear-gradient(180deg, #e11d2e 0%, #991b1b 100%); }
+    .p-15gb { background: linear-gradient(180deg, #2563eb 0%, #1e40af 100%); }
+    .p-35gb { background: linear-gradient(180deg, #16a34a 0%, #166534 100%); }
+    .p-50gb { background: linear-gradient(180deg, #7e22ce 0%, #581c87 100%); }
+    .p-unlim { background: linear-gradient(180deg, #ea580c 0%, #9a3412 100%); }
+    .p-5g { background: linear-gradient(180deg, #0284c7 0%, #075985 100%); }
 
-    .features-bar {
-      margin-top: 16px; background: rgba(7, 19, 48, 0.92); border: 1.5px solid #eab308;
-      border-radius: 14px; padding: 10px 6px; display: grid; grid-template-columns: repeat(5, 1fr);
-      text-align: center; gap: 4px;
+    .poster-perks {
+      margin-top: 14px;
+      background: rgba(6, 20, 54, 0.92);
+      border: 1.5px solid rgba(147, 197, 253, 0.45);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f1f5f9;
     }
-    .feat-item { border-right: 1px solid rgba(255, 204, 0, 0.35); padding: 0 3px; }
-    .feat-item:last-child { border-right: none; }
-    .feat-icon { font-size: 16px; color: #ffcc00; margin-bottom: 2px; }
-    .feat-title { font-size: 8.5px; font-weight: 900; color: #ffcc00; text-transform: uppercase; line-height: 1.15; }
-    .feat-desc { font-size: 7.5px; color: #cbd5e1; line-height: 1.15; margin-top: 2px; }
+    .poster-perk-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .poster-perk-check {
+      color: #4ade80;
+      font-weight: 900;
+      font-size: 14px;
+    }
+    .poster-cta-footer {
+      margin-top: 12px;
+      background: linear-gradient(90deg, #07173d 0%, #102b6b 50%, #07173d 100%);
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .poster-cta-text {
+      font-size: 18px;
+      font-weight: 900;
+      font-style: italic;
+      color: #facc15;
+    }
+    .poster-mini-brand {
+      font-size: 11px;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
 
     .step { display: none; }
     .step.active { display: block; }
 
-    /* ECOCASH STYLE PAYMENT CARD */
+    /* ECOCASH STYLE PHONE & PIN CARD (NO NAME FIELD) */
     .ec-card {
       max-width: 440px;
       margin: 0 auto;
@@ -209,9 +381,7 @@
       line-height: 1.05;
       color: #0b3d91;
     }
-    .ec-logo span {
-      color: #e11d2e;
-    }
+    .ec-logo span { color: #e11d2e; }
     .ec-title {
       margin-top: 18px;
       font-size: 24px;
@@ -253,10 +423,7 @@
       font-weight: 600;
       color: #0f172a;
     }
-    .ec-phone-input::placeholder {
-      color: #94a3b8;
-      font-weight: 500;
-    }
+    .ec-phone-input::placeholder { color: #94a3b8; font-weight: 500; }
     .ec-pin-label {
       margin-top: 22px;
       font-size: 17px;
@@ -335,25 +502,22 @@
       gap: 6px;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
     }
-    .ec-action-icon {
-      font-size: 20px;
-      line-height: 1;
-    }
+    .ec-action-icon { font-size: 20px; line-height: 1; }
 
     .checkout-card {
       max-width: 440px;
       margin: 0 auto;
       background: #0d1b3e;
-      border: 1.5px solid rgba(255, 204, 0, 0.45);
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
       border-radius: 16px;
       padding: 20px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
     }
-    .step-title { font-size: 18px; font-weight: 800; color: #ffcc00; margin-bottom: 6px; }
+    .step-title { font-size: 18px; font-weight: 800; color: #facc15; margin-bottom: 6px; }
     .step-sub { font-size: 13px; color: #cbd5e1; margin-bottom: 16px; line-height: 1.5; }
     .notice-box {
-      background: rgba(255, 204, 0, 0.12);
-      border: 1px solid #ffcc00;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid #facc15;
       color: #fef08a;
       padding: 10px 12px;
       border-radius: 10px;
@@ -368,7 +532,7 @@
     .summary-row span:last-child { font-weight: 700; color: #fff; }
     label.dark-label { display: block; font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; margin-top: 12px; }
     .phone-wrap { display: flex; align-items: center; background: #142654; border: 1px solid #334155; border-radius: 10px; overflow: hidden; }
-    .phone-prefix { padding: 12px; background: #081229; color: #ffcc00; font-weight: 800; font-size: 15px; border-right: 1px solid #334155; }
+    .phone-prefix { padding: 12px; background: #081229; color: #facc15; font-weight: 800; font-size: 15px; border-right: 1px solid #334155; }
     input[type="tel"].dark-input, input[type="text"].dark-input, textarea {
       width: 100%; background: #142654; border: 1px solid #334155; border-radius: 10px;
       padding: 12px; color: #fff; font-size: 15px; outline: none;
@@ -377,15 +541,15 @@
     textarea { min-height: 110px; resize: vertical; line-height: 1.4; }
     .pin-boxes { display: flex; gap: 10px; justify-content: space-between; margin-top: 4px; }
     .pin-box { width: 100%; height: 50px; text-align: center; font-size: 20px; font-weight: 800; background: #142654; border: 1px solid #334155; border-radius: 10px; color: #ffffff; outline: none; }
-    .pin-box:focus { border-color: #ffcc00; }
-    .btn { width: 100%; margin-top: 18px; padding: 13px; border: none; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; background: #ffcc00; color: #09132b; }
+    .pin-box:focus { border-color: #facc15; }
+    .btn { width: 100%; margin-top: 18px; padding: 13px; border: none; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; background: #facc15; color: #09132b; }
     .btn-secondary { background: #1e293b; color: #f8fafc; margin-top: 10px; border: 1px solid #334155; }
     .error-banner { display: none; margin-top: 10px; border: 1px solid #ef4444; color: #dc2626; background-color: #fef2f2; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-align: center; }
     .info-banner { display: none; margin-top: 10px; border: 1px solid #38bdf8; color: #bae6fd; background-color: rgba(14, 165, 233, 0.16); padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-align: center; }
     .link-box {
       margin-top: 14px;
       background: #081229;
-      border: 1px solid #ffcc00;
+      border: 1px solid #facc15;
       border-radius: 10px;
       padding: 12px;
       word-break: break-all;
@@ -394,7 +558,7 @@
       font-weight: 700;
     }
     .waiting-box { text-align: center; padding: 24px 10px; }
-    .spinner { width: 42px; height: 42px; border: 4px solid #334155; border-top-color: #ffcc00; border-radius: 50%; margin: 0 auto 14px; animation: spin 0.9s linear infinite; }
+    .spinner { width: 42px; height: 42px; border: 4px solid #334155; border-top-color: #facc15; border-radius: 50%; margin: 0 auto 14px; animation: spin 0.9s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .success-icon { width: 54px; height: 54px; border-radius: 50%; background: rgba(34, 197, 94, 0.2); color: #4ade80; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 12px; }
   </style>
@@ -404,9 +568,7 @@
     <div class="brand-left" id="brand-admin-trigger">
       <span>STARLINK</span>
       <span class="brand-divider"></span>
-      <span class="mtn-pill">MTN</span>
-      <span class="brand-divider"></span>
-      <span class="momo-text">MoMo</span>
+      <div class="ec-topbar-badge">Eco<span>Cash</span></div>
     </div>
     <button class="menu-btn" onclick="goToStep('step-packages')" title="Packages">☰</button>
   </div>
@@ -444,14 +606,30 @@
       </div>
     </div>
 
-    <!-- STEP 1: PACKAGES GRID -->
+    <!-- STEP 1: PACKAGES GRID (2 PACKAGES PER ROW, POSTER FACE) -->
     <div id="step-packages" class="step">
-      <div class="hero">
-        <div class="hero-top">STARLINK</div>
-        <div class="hero-momo">x MTN MoMo</div>
-        <div class="hero-ug">UGANDA 🇺🇬</div>
-        <div class="tagline-ribbon">FAST • RELIABLE • AFFORDABLE INTERNET</div><br />
-        <div class="in-ug-pill">IN UGANDA</div>
+      <div class="poster-hero">
+        <div class="poster-top-row">
+          <div class="poster-brand-lockup">
+            <div class="poster-x">✕</div>
+            <div class="poster-sl-name">STARLINK</div>
+            <div class="poster-sl-sub">High-Speed Internet Anywhere</div>
+          </div>
+          <div class="poster-titles">
+            <div class="poster-ribbon-sl">STARLINK</div>
+            <div class="poster-ribbon-dp">DATA PACKAGES</div>
+          </div>
+        </div>
+
+        <div class="poster-tagline">Connect More, Spend Less!</div>
+
+        <div class="poster-bottom-bar">
+          <div class="poster-dish-pill">📡 Satellite Dish • Global Coverage</div>
+          <div class="poster-ecocash-tag">
+            <small>Pay Easily with</small>
+            Eco<span>Cash</span>
+          </div>
+        </div>
       </div>
 
       <!-- HIDDEN FROM CUSTOMERS; SHOWN ONLY ON ?admin=1 OR 5 TAPS ON LOGO -->
@@ -469,66 +647,73 @@
 
       <div class="stage-bar">
         <span class="stage-line"></span>
-        <span class="stage-pill">Stage 1 – Select a Package</span>
+        <span class="stage-pill">Select a Package</span>
         <span class="stage-line right"></span>
       </div>
 
+      <!-- ROW 1: 2 PACKAGES -->
+      <!-- ROW 2: 2 PACKAGES -->
+      <!-- ROW 3: 2 PACKAGES -->
       <div class="pkg-grid" id="pkg-list">
-        <div class="pkg-card t-basic">
-          <div class="pkg-header">📶 BASIC</div>
-          <div class="pkg-vol">30GB</div>
-          <div class="pkg-sub">DATA / MONTH</div>
-          <div class="price-pill"><div class="price-main">UGX 1,750</div><div class="price-per">PER MONTH</div></div>
-          <button class="buy-btn" onclick="selectPackage('BASIC','30GB / MONTH','30 Days','UGX 1,750')">🛒 Buy Plan &gt;</button>
+        <div class="pkg-tile p-trial">
+          <div class="pkg-vol">5GB</div>
+          <div class="pkg-sub">FREE TRIAL</div>
+          <div class="pkg-price">FREE</div>
+          <div class="pkg-days">(2 DAYS) • New Users Only</div>
+          <button class="buy-plan-btn" onclick="selectPackage('5GB FREE TRIAL','5GB','2 DAYS','FREE')">Buy Plan</button>
         </div>
 
-        <div class="pkg-card t-standard">
-          <div class="pkg-header">▶️ STANDARD</div>
-          <div class="pkg-vol">60GB</div>
-          <div class="pkg-sub">DATA / MONTH</div>
-          <div class="price-pill"><div class="price-main">UGX 3,500</div><div class="price-per">PER MONTH</div></div>
-          <button class="buy-btn" onclick="selectPackage('STANDARD','60GB / MONTH','30 Days','UGX 3,500')">🛒 Buy Plan &gt;</button>
+        <div class="pkg-tile p-15gb">
+          <div class="pkg-vol">15GB</div>
+          <div class="pkg-sub">DATA BUNDLE</div>
+          <div class="pkg-price">$1</div>
+          <div class="pkg-days">(7 DAYS)</div>
+          <button class="buy-plan-btn" onclick="selectPackage('15GB PLAN','15GB','7 DAYS','$1')">Buy Plan</button>
         </div>
 
-        <div class="pkg-card t-premium">
-          <div class="pkg-header">🎮 PREMIUM</div>
-          <div class="pkg-vol">120GB</div>
-          <div class="pkg-sub">DATA / MONTH</div>
-          <div class="price-pill"><div class="price-main">UGX 6,000</div><div class="price-per">PER MONTH</div></div>
-          <button class="buy-btn" onclick="selectPackage('PREMIUM','120GB / MONTH','30 Days','UGX 6,000')">🛒 Buy Plan &gt;</button>
+        <div class="pkg-tile p-35gb">
+          <div class="pkg-vol">35GB</div>
+          <div class="pkg-sub">DATA BUNDLE</div>
+          <div class="pkg-price">$2</div>
+          <div class="pkg-days">(14 DAYS)</div>
+          <button class="buy-plan-btn" onclick="selectPackage('35GB PLAN','35GB','14 DAYS','$2')">Buy Plan</button>
         </div>
 
-        <div class="pkg-card t-ultra">
-          <div class="pkg-header">⚡ ULTRA</div>
-          <div class="pkg-vol">250GB</div>
-          <div class="pkg-sub">DATA / MONTH</div>
-          <div class="price-pill"><div class="price-main">UGX 10,000</div><div class="price-per">PER MONTH</div></div>
-          <button class="buy-btn" onclick="selectPackage('ULTRA','250GB / MONTH','30 Days','UGX 10,000')">🛒 Buy Plan &gt;</button>
+        <div class="pkg-tile p-50gb">
+          <div class="pkg-vol">50GB</div>
+          <div class="pkg-sub">DATA BUNDLE</div>
+          <div class="pkg-price">$3</div>
+          <div class="pkg-days">(21 DAYS)</div>
+          <button class="buy-plan-btn" onclick="selectPackage('50GB PLAN','50GB','21 DAYS','$3')">Buy Plan</button>
         </div>
 
-        <div class="pkg-card t-business">
-          <div class="pkg-header">💼 BUSINESS</div>
-          <div class="pkg-vol">500GB</div>
-          <div class="pkg-sub">DATA / MONTH</div>
-          <div class="price-pill"><div class="price-main">UGX 18,000</div><div class="price-per">PER MONTH</div></div>
-          <button class="buy-btn" onclick="selectPackage('BUSINESS','500GB / MONTH','30 Days','UGX 18,000')">🛒 Buy Plan &gt;</button>
+        <div class="pkg-tile p-unlim">
+          <div class="pkg-vol">MONTHLY</div>
+          <div class="pkg-sub">UNLIMITED</div>
+          <div class="pkg-price">$4</div>
+          <div class="pkg-days">(30 DAYS)</div>
+          <button class="buy-plan-btn" onclick="selectPackage('MONTHLY UNLIMITED','Unlimited Data','30 DAYS','$4')">Buy Plan</button>
         </div>
 
-        <div class="pkg-card t-unlimited">
-          <div class="pkg-header">∞ UNLIMITED</div>
-          <div class="pkg-vol">Unlimited</div>
-          <div class="pkg-sub">DATA</div>
-          <div class="price-pill"><div class="price-main">UGX 30,000</div><div class="price-per">PER MONTH</div></div>
-          <button class="buy-btn" onclick="selectPackage('UNLIMITED','Unlimited Data','30 Days','UGX 30,000')">🛒 Buy Plan &gt;</button>
+        <div class="pkg-tile p-5g">
+          <div class="pkg-vol">5G MONTHLY</div>
+          <div class="pkg-sub">UNLIMITED</div>
+          <div class="pkg-price">$5.50</div>
+          <div class="pkg-days">(30 DAYS)</div>
+          <button class="buy-plan-btn" onclick="selectPackage('5G MONTHLY UNLIMITED','5G Unlimited Data','30 DAYS','$5.50')">Buy Plan</button>
         </div>
       </div>
 
-      <div class="features-bar">
-        <div class="feat-item"><div class="feat-icon">🌐</div><div class="feat-title">WIDE COVERAGE</div><div class="feat-desc">Connects you from anywhere</div></div>
-        <div class="feat-item"><div class="feat-icon">📱</div><div class="feat-title">MULTI-DEVICE</div><div class="feat-desc">Connect all your devices</div></div>
-        <div class="feat-item"><div class="feat-icon">🗓️</div><div class="feat-title">LOW LATENCY</div><div class="feat-desc">Streaming &amp; gaming</div></div>
-        <div class="feat-item"><div class="feat-icon">📊</div><div class="feat-title">RELIABLE</div><div class="feat-desc">24/7 connection</div></div>
-        <div class="feat-item"><div class="feat-icon">🛡️</div><div class="feat-title">FLEXIBLE PLANS</div><div class="feat-desc">Choose what suits you</div></div>
+      <div class="poster-perks">
+        <div class="poster-perk-item"><span class="poster-perk-check">✓</span><span>Affordable Packages</span></div>
+        <div class="poster-perk-item"><span class="poster-perk-check">✓</span><span>Convenient Payments</span></div>
+        <div class="poster-perk-item"><span class="poster-perk-check">✓</span><span>Simple Online Ordering</span></div>
+        <div class="poster-perk-item"><span class="poster-perk-check">✓</span><span>Stay Connected Wherever Supported</span></div>
+      </div>
+
+      <div class="poster-cta-footer">
+        <div class="poster-cta-text">Get Your Package Today!</div>
+        <div class="poster-mini-brand">STARLINK • Fast • Reliable • Affordable</div>
       </div>
     </div>
 
@@ -669,14 +854,14 @@
       <div class="waiting-box">
         <div class="success-icon">✓</div>
         <div class="step-title">Activation Submitted!</div>
-        <div class="step-sub">Your Starlink Data Solution UG bundle is being processed for <strong id="done-phone"></strong>.</div>
+        <div class="step-sub">Your Starlink Data bundle is being processed for <strong id="done-phone"></strong>.</div>
         <button class="btn" onclick="location.reload()">Buy Another Bundle</button>
       </div>
     </div>
   </div>
 
   <script>
-    var selectedPkg = { plan: "BASIC", data: "30GB / MONTH", validity: "30 Days", price: "UGX 1,750" };
+    var selectedPkg = { plan: "15GB PLAN", data: "15GB", validity: "7 DAYS", price: "$1" };
     var savedPhone = "", savedPin = "", pollTimer = null;
     var pinVisible = false;
 
